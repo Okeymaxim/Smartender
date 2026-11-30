@@ -75,7 +75,7 @@ export function initWorkflow(options?: {holdDemo: (hold: boolean) => void}) {
     if (!entry.isIntersecting || reduced.matches) return
     load.disconnect()
     try {
-      visual = await buildVisual(stage, reduced)
+      visual = await buildVisual(stage, reduced, Boolean(options))
       visual.select(active)
       if (options) visual.handoff(handoffProgress)
       handoff?.refresh()
@@ -86,7 +86,7 @@ export function initWorkflow(options?: {holdDemo: (hold: boolean) => void}) {
   load.observe(stage)
 }
 
-async function buildVisual(stage: HTMLElement, reduced: MediaQueryList) {
+async function buildVisual(stage: HTMLElement, reduced: MediaQueryList, friendly: boolean) {
   const {createWorkflowScene} = await import('./workflow-scene')
-  return createWorkflowScene(stage, reduced)
+  return createWorkflowScene(stage, reduced, friendly)
 }

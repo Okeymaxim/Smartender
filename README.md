@@ -23,3 +23,5 @@ npm run preview
 ```
 
 Статическая сборка находится в `dist/`. Демо использует локальные данные.
+
+Иконки Smartbot Workspace — [Solar](https://icon-sets.iconify.design/solar/) от [480 Design](https://www.figma.com/community/file/1166831539721848736), лицензия [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
