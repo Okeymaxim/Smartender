@@ -1,12 +1,18 @@
 type Point = { x: number; y: number }
 export type PlateQuad = [Point, Point, Point, Point]
+export type MapHandoff = {
+  canvas: HTMLCanvasElement
+  points: readonly Point[]
+  groundPoint: (index: number) => Point
+}
+
 type Options = {
   opening: HTMLElement
   section: HTMLElement
   stage: HTMLElement
   reduced: MediaQueryList
-  holdDemo: (hold: boolean) => void
-  getPlate: () => PlateQuad | undefined
+  map: MapHandoff
+  getPlates: () => PlateQuad[] | undefined
   setProgress: (progress: number) => void
   setChapter: (chapter: number) => void
 }
@@ -18,130 +24,110 @@ function ramp(value: number, start: number, end: number) {
 
 const mix = (from: number, to: number, t: number) => from + (to - from) * t
 
-export function initHandoff({opening, section, stage, reduced, holdDemo, getPlate, setProgress, setChapter}: Options) {
+export function initHandoff({opening, section, stage, reduced, map, getPlates, setProgress, setChapter}: Options) {
   const experience = opening.closest<HTMLElement>('.experience')!
   const pin = experience.querySelector<HTMLElement>('.experience-pin')!
-  const results = opening.querySelector<HTMLElement>('#results')!
   const anchor = document.createElement('span')
   anchor.className = 'handoff-anchor'
-  const transfer = document.createElement('div')
-  transfer.className = 'tender-transfer'
+  const transfer = document.createElement('canvas')
+  transfer.className = 'map-handoff'
   transfer.hidden = true
-  transfer.inert = true
   transfer.setAttribute('aria-hidden', 'true')
+  const ctx = transfer.getContext('2d')
   const desktop = matchMedia('(min-width: 1280px)')
-  let source: HTMLElement | undefined
-  let sourceRect: DOMRect | undefined
+  const grains = map.points.map((_, index) => {
+    const plate = index % 3
+    const slot = Math.floor(index / 3)
+    const grid = (slot * 163) % 357
+    const u = (grid % 21 + .5) / 21
+    const v = (Math.floor(grid / 21) + .5) / 17
+    return {plate, u, v, delay: ((slot * 17) % 61) / 61 * .22, lift: (plate - 1) * 52 - slot % 24}
+  })
   let travel = 1
   let chapterLength = 1
   let frame = 0
-  let progress = 0
   let enabled = false
-  let skipPickup = false
-  let pickupAt = 0
-  let readyUntil = 0
 
-  function release() {
-    source?.removeAttribute('data-transfer-source')
-    source = undefined
-    sourceRect = undefined
-    transfer.hidden = true
-    transfer.replaceChildren()
-    holdDemo(false)
-  }
+  function drawParticles(progress: number) {
+    const opacity = ramp(progress, .025, .19) * (1 - ramp(progress, .69, .91))
+    transfer.hidden = !ctx || opacity === 0
+    if (!ctx || transfer.hidden) return
 
-  function pick() {
-    if (source || results.hidden) return
-    const card = [...results.querySelectorAll<HTMLElement>('button.tender')].find(button =>
-      !!button.style.inset && getComputedStyle(button).visibility === 'visible' &&
-      Number(getComputedStyle(button).opacity) > .95)
-    if (!card) return
+    const pinRect = pin.getBoundingClientRect()
+    const mapRect = map.canvas.getBoundingClientRect()
+    const panel = stage.getBoundingClientRect()
+    const viewWidth = pinRect.width
+    const viewHeight = pinRect.height
+    if (!viewWidth || !viewHeight || !panel.width || !mapRect.width) return
+    const density = Math.min(devicePixelRatio, 1.6)
+    const width = Math.round(viewWidth * density)
+    const height = Math.round(viewHeight * density)
+    if (transfer.width !== width || transfer.height !== height) {
+      transfer.width = width
+      transfer.height = height
+    }
+    ctx.setTransform(density, 0, 0, density, 0, 0)
+    ctx.clearRect(0, 0, viewWidth, viewHeight)
+    ctx.globalAlpha = opacity
+    const left = panel.left - pinRect.left
+    const top = panel.top - pinRect.top
+    const mapLeft = mapRect.left - pinRect.left
+    const mapTop = mapRect.top - pinRect.top
+    const plates = getPlates() ?? [0, 1, 2].map((index): PlateQuad => {
+      const [x, y] = [[.25, .40], [.54, .49], [.19, .56]][index]
+      return [
+        {x: x * panel.width, y: y * panel.height},
+        {x: (x + .33) * panel.width, y: (y - .09) * panel.height},
+        {x: (x + .49) * panel.width, y: (y + .11) * panel.height},
+        {x: (x + .16) * panel.width, y: (y + .20) * panel.height},
+      ]
+    })
 
-    source = card
-    pickupAt = Math.max(.035, progress)
-    sourceRect = card.getBoundingClientRect()
-    const copy = card.cloneNode(true) as HTMLButtonElement
-    copy.removeAttribute('style')
-    copy.removeAttribute('title')
-    copy.tabIndex = -1
-    transfer.replaceChildren(copy)
-    transfer.hidden = false
-    card.dataset.transferSource = ''
-    holdDemo(true)
+    // Land on the three faces in a fixed arrangement, using the same paths when scrolling back.
+    for (const [index, grain] of grains.entries()) {
+      const from = map.groundPoint(index)
+      if (!from.x && !from.y) continue
+      const [a, b, c, d] = plates[grain.plate]
+      const x = mix(mix(a.x, b.x, grain.u), mix(d.x, c.x, grain.u), grain.v)
+      const y = mix(mix(a.y, b.y, grain.u), mix(d.y, c.y, grain.u), grain.v)
+      const move = ramp(progress, .06 + grain.delay, .72 + grain.delay * .22)
+      const px = mix(mapLeft + from.x, left + x, move)
+      const py = mix(mapTop + from.y, top + y, move) + Math.sin(move * Math.PI) * grain.lift
+      const radius = mix(1.15 + index % 4 * .16, 1.4, move)
+      ctx.fillStyle = grain.plate === 0 && index % 7 === 0 ? '#d49353' : move < .58 ? '#305747' : '#4b8b72'
+      ctx.beginPath()
+      ctx.arc(px, py, radius, 0, Math.PI * 2)
+      ctx.fill()
+    }
+    ctx.globalAlpha = 1
   }
 
   function render() {
     frame = 0
     if (!enabled) return
-    const pinRect = pin.getBoundingClientRect()
     const scroll = -experience.getBoundingClientRect().top
-    progress = Math.max(0, Math.min(1, scroll / travel))
+    const progress = Math.max(0, Math.min(1, scroll / travel))
     const workspaceScroll = scroll - travel
     const chapter = workspaceScroll < chapterLength ? 0 : workspaceScroll < chapterLength * 2 ? 1 : 2
-    if (progress <= .001) {
-      release()
-      skipPickup = false
-    } else if (progress < .82 && !skipPickup) {
-      pick()
-    }
-    const hasCard = !!sourceRect
-    const movement = ramp(progress, pickupAt, .86)
-    const map = 1 - ramp(progress, .10, .82)
-    const hero = 1 - ramp(progress, .045, .53)
-    const copy = ramp(progress, .29, .89)
-    const panel = ramp(progress, hasCard ? .20 : .22, .76)
-    const image = ramp(progress, .49, .86)
-    const stageRect = stage.getBoundingClientRect()
-    let pivotX = .5
-    let pivotY = .48
 
-    if (source && sourceRect) {
-      // The source remains in layout, so resize/reverse use the same live anchor.
-      sourceRect = source.getBoundingClientRect()
-      const sx = sourceRect.left - pinRect.left
-      const sy = sourceRect.top - pinRect.top
-      const w = sourceRect.width
-      const h = sourceRect.height
-      const offsetX = stageRect.left - pinRect.left
-      const offsetY = stageRect.top - pinRect.top
-      const plate = getPlate()
-      const [tl, tr, br, bl] = plate ?? [
-        {x: stageRect.width * .23, y: stageRect.height * .37},
-        {x: stageRect.width * .56, y: stageRect.height * .26},
-        {x: stageRect.width * .76, y: stageRect.height * .48},
-        {x: stageRect.width * .43, y: stageRect.height * .59},
-      ]
-      const a = mix(1, (tr.x - tl.x) / w, movement)
-      const b = mix(0, (tr.y - tl.y) / w, movement)
-      const c = mix(0, (bl.x - tl.x) / h, movement)
-      const d = mix(1, (bl.y - tl.y) / h, movement)
-      const x = mix(sx, offsetX + tl.x, movement)
-      const y = mix(sy, offsetY + tl.y, movement)
-      transfer.style.width = w + 'px'
-      transfer.style.height = h + 'px'
-      transfer.style.transform = `matrix(${a}, ${b}, ${c}, ${d}, ${x}, ${y})`
-      transfer.style.opacity = String(1 - ramp(progress, .74, .91))
-      transfer.hidden = progress <= .001 || progress >= .91
-      pivotX = (mix(sx + w / 2, (tl.x + br.x) / 2 + offsetX, movement) - offsetX) / stageRect.width
-      pivotY = (mix(sy + h / 2, (tl.y + br.y) / 2 + offsetY, movement) - offsetY) / stageRect.height
-    }
-
-    const revealAround = (coordinate: number) => Math.max(.04, Math.min(.96, coordinate)) * 100 + '%'
-    pin.style.setProperty('--hero-copy', String(hero))
-    pin.style.setProperty('--hero-lift', (-21 * (1 - hero)) + 'px')
-    pin.style.setProperty('--hero-map', String(map))
-    pin.style.setProperty('--hero-paper', String(1 - ramp(progress, .26, 1)))
+    const exit = ramp(progress, .035, .63)
+    const copy = ramp(progress, .36, .88)
+    const panel = ramp(progress, .35, .85)
+    pin.style.setProperty('--hero-copy', String(1 - ramp(progress, .14, .62)))
+    pin.style.setProperty('--hero-exit', String(exit))
+    pin.style.setProperty('--hero-map', String(1 - ramp(progress, .07, .42)))
+    pin.style.setProperty('--hero-paper', String(1 - ramp(progress, .26, .90)))
     pin.style.setProperty('--workflow-copy', String(copy))
-    pin.style.setProperty('--workflow-lift', (20 * (1 - copy)) + 'px')
-    pin.style.setProperty('--panel-opacity', String(ramp(progress, .20, .70)))
+    pin.style.setProperty('--workflow-lift', (24 * (1 - copy)) + 'px')
+    pin.style.setProperty('--panel-opacity', String(ramp(progress, .39, .79)))
     pin.style.setProperty('--panel-clip', panel >= 1 ? 'none'
-      : `ellipse(${panel * 142}% ${panel * 142}% at ${revealAround(pivotX)} ${revealAround(pivotY)})`)
-    pin.style.setProperty('--workflow-image', String(image))
+      : `inset(${(1 - panel) * 27}% ${(1 - panel) * 17}% round 32px)`)
+    pin.style.setProperty('--workflow-image', String(ramp(progress, .59, .92)))
     opening.inert = progress >= .47
     section.inert = progress < .96
     setProgress(progress)
     setChapter(chapter)
-    if (!source && progress > 0 && progress < .82 && performance.now() < readyUntil) schedule()
+    drawParticles(progress)
   }
 
   function schedule() {
@@ -161,14 +147,12 @@ export function initHandoff({opening, section, stage, reduced, holdDemo, getPlat
 
   function locateAnchor() {
     if (location.hash !== '#smartbot') return
-    if (enabled) skipPickup = true
     const target = enabled ? anchor : section
     target.scrollIntoView({behavior: 'instant', block: 'start'})
     schedule()
   }
 
   const resize = new ResizeObserver(measure)
-  const appeared = new MutationObserver(() => { readyUntil = performance.now() + 800; schedule() })
   function configure() {
     const next = desktop.matches && !reduced.matches
     if (next === enabled) return
@@ -181,15 +165,12 @@ export function initHandoff({opening, section, stage, reduced, holdDemo, getPlat
       experience.dataset.handoff = ''
       resize.observe(opening)
       resize.observe(section)
-      appeared.observe(results, {attributes: true, attributeFilter: ['hidden'], subtree: false})
       measure()
       locateAnchor()
     } else {
       if (frame) cancelAnimationFrame(frame)
       frame = 0
       resize.disconnect()
-      appeared.disconnect()
-      release()
       opening.inert = false
       section.inert = false
       delete experience.dataset.handoff

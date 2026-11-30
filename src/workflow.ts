@@ -1,9 +1,9 @@
 import gsap from 'gsap'
-import {initHandoff} from './workflow-transition'
+import {initHandoff, type MapHandoff} from './workflow-transition'
 
 const stageLabels = ['Tender discovery', 'Response drafting', 'Pricing analysis']
 
-export function initWorkflow(options?: {holdDemo: (hold: boolean) => void}) {
+export function initWorkflow(map?: MapHandoff) {
   const opening = document.querySelector<HTMLElement>('.opening')!
   const section = document.querySelector<HTMLElement>('.workflow')!
   const stage = section.querySelector<HTMLElement>('.workflow-stage')!
@@ -27,7 +27,7 @@ export function initWorkflow(options?: {holdDemo: (hold: boolean) => void}) {
 
   steps.forEach((step, index) => {
     step.querySelector('summary')?.addEventListener('click', () => {
-      if (options) workspaceStep = index
+      if (map) workspaceStep = index
     })
     step.addEventListener('toggle', () => {
       if (!step.open) return
@@ -47,10 +47,10 @@ export function initWorkflow(options?: {holdDemo: (hold: boolean) => void}) {
       opening.style.setProperty('--fold-opacity', (1 - turn).toFixed(3))
     })
   }
-  if (options) {
+  if (map) {
     handoff = initHandoff({
-      opening, section, stage, reduced, holdDemo: options.holdDemo,
-      getPlate: () => visual?.handoffQuad(),
+      opening, section, stage, reduced, map,
+      getPlates: () => visual?.handoffQuads(),
       setChapter: next => {
         if (chapter === next) return
         chapter = next
@@ -75,9 +75,9 @@ export function initWorkflow(options?: {holdDemo: (hold: boolean) => void}) {
     if (!entry.isIntersecting || reduced.matches) return
     load.disconnect()
     try {
-      visual = await buildVisual(stage, reduced, Boolean(options))
+      visual = await buildVisual(stage, reduced, Boolean(map))
       visual.select(active)
-      if (options) visual.handoff(handoffProgress)
+      if (map) visual.handoff(handoffProgress)
       handoff?.refresh()
     } catch {
       // The static stage and the workflow steps remain available without WebGL.

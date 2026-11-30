@@ -188,7 +188,12 @@
 [data-version="v4"] .experience[data-handoff] .workflow:not([inert]) { pointer-events: auto; }
 [data-version="v4"] .experience[data-handoff] .opening :is(.intro, .masthead, .hero-footer) {
   opacity: var(--hero-copy, 1);
-  translate: 0 var(--hero-lift, 0px);
+}
+[data-version="v4"] .experience[data-handoff] .opening .intro {
+  transform-origin: 0 55%;
+  transform: perspective(1050px)
+    translate3d(calc(-70vw * var(--hero-exit, 0)), calc(-5vh * var(--hero-exit, 0)), 0)
+    rotateY(calc(-49deg * var(--hero-exit, 0))) rotateZ(calc(-11deg * var(--hero-exit, 0)));
 }
 [data-version="v4"] .experience[data-handoff] .opening :is(#network, #network-webgl, .results, .node-tooltip, .flights) {
   opacity: var(--hero-map, 1);
@@ -214,21 +219,15 @@
   height: 1px;
   pointer-events: none;
 }
-[data-version="v4"] .tender[data-transfer-source] { opacity: 0 !important; }
-[data-version="v4"] .experience .tender-transfer {
-  display: block;
+[data-version="v4"] .map-handoff {
   position: absolute;
+  inset: 0;
   z-index: 8;
-  inset: 0 auto auto 0;
-  width: auto;
-  min-height: 0;
-  margin: 0;
-  transform-origin: 0 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
-  contain: layout style;
 }
-[data-version="v4"] .experience .tender-transfer[hidden] { display: none; }
-[data-version="v4"] .tender-transfer .tender { width: 100%; height: 100%; transform: none; }
+[data-version="v4"] .map-handoff[hidden] { display: none; }
 
 .site-intro {
   position: fixed;
@@ -260,8 +259,9 @@
   padding: 9px 5px 9px 0;
 }
 [data-version="v4"] .workflow-steps details[open] summary {
-  font-size: clamp(21px, 1.78vw, 33px);
-  font-weight: 760;
+  color: #151614;
+  font-size: clamp(24px, 2.1vw, 39px);
+  font-weight: 790;
   line-height: 1.13;
 }
 [data-version="v4"] .workflow-steps details p {
@@ -270,13 +270,16 @@
 }
 [data-version="v4"] .workflow-stage {
   grid-row: 1 / span 3;
-  background: radial-gradient(ellipse at 53% 48%, #e4eee4, #d9e2d7 66%, #d4dfd3);
+  background: radial-gradient(ellipse at 52% 44%, #d0dfd1 0, #b8cfc0 62%, #a8c2b1 100%);
   border: 1px solid #fff8;
   box-shadow: 0 22px 39px -32px #274b3c64, inset 0 1px 0 #fffd;
 }
 [data-version="v4"] .workflow-stage::before {
-  background-image: linear-gradient(#64897414 1px, transparent 1px), linear-gradient(90deg, #64897414 1px, transparent 1px);
-  mask-image: radial-gradient(ellipse at center, #0009, transparent 70%);
+  background-image: radial-gradient(circle, #365b4b65 .85px, transparent 1.35px),
+    linear-gradient(#365b4b21 1px, transparent 1px), linear-gradient(90deg, #365b4b21 1px, transparent 1px);
+  background-size: 24px 24px, 96px 96px, 96px 96px;
+  background-position: -1px -1px, 11px 11px, 11px 11px;
+  mask-image: radial-gradient(ellipse at 63% 45%, #000c, #0007 50%, transparent 84%);
 }
 [data-version="v4"] .workflow-stage-label { color: #365b4b; }
 [data-version="v4"] .workflow-stage-fallback i { border-radius: 28px; }
@@ -286,27 +289,34 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-self: end;
-  gap: clamp(5px, 1svh, 11px);
-  padding: 0;
-  border: 0;
+  gap: 1px;
+  padding: 1px;
+  border: 1px solid #284d3c19;
+  border-radius: 18px;
+  corner-shape: squircle;
+  background: #284d3c19;
+  overflow: clip;
 }
 [data-version="v4"] .workflow-services li {
   display: flex;
   align-items: center;
   gap: clamp(7px, .8vw, 14px);
-  min-height: clamp(40px, 6.35svh, 68px);
-  padding: 6px clamp(9px, .9vw, 16px);
-  border: 1px solid #284d3c1c;
-  border-radius: clamp(12px, 1.2vw, 20px);
-  corner-shape: squircle;
-  background: #fffdf6a6;
-  line-height: 1.22;
+  min-height: clamp(42px, 6.15svh, 63px);
+  padding: 8px clamp(10px, 1vw, 18px);
+  background: #f6f2e9;
+  box-shadow: inset 0 1px 0 #fffc;
+  color: #263b32;
+  line-height: 1.26;
 }
 [data-version="v4"] .workflow-services li::before { content: none; }
 [data-version="v4"] .workflow-services svg {
   display: block;
   flex: 0 0 auto;
-  width: clamp(17px, 1.35vw, 25px);
+  box-sizing: content-box;
+  width: clamp(16px, 1.15vw, 22px);
   height: auto;
-  color: #087451;
+  padding: clamp(4px, .42vw, 7px);
+  border-radius: 9px;
+  background: #e5ece0;
+  color: #146449;
 }

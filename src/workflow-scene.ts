@@ -171,12 +171,15 @@ export function createWorkflowScene(stage: HTMLElement, reduced: MediaQueryList,
   let stageHeight = 0
   const transferYaw = -.22
   const basePose = new Group()
-  const frontPose = new Group()
   basePose.rotation.y = transferYaw
-  basePose.add(frontPose)
-  frontPose.position.set(...targets[0].slice(0, 3) as [number, number, number])
-  frontPose.rotation.y = targets[0][3]
-  frontPose.scale.setScalar(targets[0][4])
+  const poses = targets.map(([x, y, z, turn, scale]) => {
+    const pose = new Group()
+    basePose.add(pose)
+    pose.position.set(x, y, z)
+    pose.rotation.y = turn
+    pose.scale.setScalar(scale)
+    return pose
+  })
   basePose.updateMatrixWorld(true)
   let frame = 0
   let visible = false
@@ -278,13 +281,17 @@ export function createWorkflowScene(stage: HTMLElement, reduced: MediaQueryList,
   return {
     select(index: number) { active = index; wake() },
     handoff(progress: number) { transferProgress = progress; wake() },
-    handoffQuad(): PlateQuad {
+    handoffQuads(): PlateQuad[] | undefined {
+      if (!stageWidth || !stageHeight) return
       camera.updateMatrixWorld()
-      const project = (x: number, z: number) => {
-        const point = new Vector3(x, .072, z).applyMatrix4(frontPose.matrixWorld).project(camera)
-        return {x: (1 + point.x) * stageWidth / 2, y: (1 - point.y) * stageHeight / 2}
-      }
-      return [project(-1.625, -1.125), project(1.625, -1.125), project(1.625, 1.125), project(-1.625, 1.125)]
+      const point = new Vector3()
+      return poses.map((pose): PlateQuad => {
+        const project = (x: number, z: number) => {
+          point.set(x, .072, z).applyMatrix4(pose.matrixWorld).project(camera)
+          return {x: (1 + point.x) * stageWidth / 2, y: (1 - point.y) * stageHeight / 2}
+        }
+        return [project(-1.625, -1.125), project(1.625, -1.125), project(1.625, 1.125), project(-1.625, 1.125)]
+      })
     },
   }
 }

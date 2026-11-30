@@ -342,19 +342,6 @@ let velocity: Point = [0, 0]
 let drag: { id: number; x: number; y: number } | undefined
 let frame = 0
 let visible = true
-let handoffAt: number | undefined
-function holdDemo(hold: boolean) {
-  if (hold && handoffAt === undefined) handoffAt = performance.now()
-  if (!hold && handoffAt !== undefined) {
-    const heldFor = performance.now() - handoffAt
-    phaseStart += heldFor
-    scanAt += heldFor
-    resultsShownAt += heldFor
-    handoffAt = undefined
-    wake()
-  }
-}
-
 function stopFlights() {
   flightAnimations.forEach(animation => animation.kill())
   flightAnimations = []
@@ -1281,10 +1268,10 @@ let introPlaying = false
 
 function tick(now: number) {
   frame = 0
-  if (!introPlaying && handoffAt === undefined) advance(now)
-  updateMetrics(handoffAt ?? now)
+  if (!introPlaying) advance(now)
+  updateMetrics(now)
   if (isDesktopGraph() && network) {
-    draw(handoffAt ?? now)
+    draw(now)
     if (visible && !document.hidden) frame = requestAnimationFrame(tick)
     return
   }
@@ -1536,7 +1523,10 @@ if (isV4 && !motion.matches && isDesktopGraph() && scrollY < 3 && !location.hash
     },
   })
 }
-if (isIsometric) void import('./workflow').then(({initWorkflow}) => initWorkflow(isV4 ? {holdDemo} : undefined))
+if (isIsometric) void import('./workflow').then(({initWorkflow}) => initWorkflow(isV4 ? {
+  canvas, points: projection,
+  groundPoint: index => isometricNetwork?.projectScore(index, 0) ?? projection[index],
+} : undefined))
 wake()
 
 export {}
