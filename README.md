@@ -1,5 +1,7 @@
 # Smartender
 
+[Открыть интерактивное демо V4](https://okeymaxim.github.io/Smartender/?version=v4)
+
 Интерактивное демо поиска тендеров в ЮАР на TypeScript, Vite, Three.js и GSAP. V4 включает карту результатов, переход к Smartbot Workspace и три шага подготовки заявки.
 
 ## Запуск

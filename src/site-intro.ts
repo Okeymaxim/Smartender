@@ -25,7 +25,7 @@ export function playSiteIntro({
   surface.setAttribute('aria-hidden', 'true')
   document.body.append(surface)
   const logo = new Image()
-  logo.src = '/smartender-logo.svg'
+  logo.src = new URL('smartender-logo.svg', document.baseURI).href
   const motion = {pulse: 0, spread: 0, opacity: 1}
   let finished = false
   let width = 0

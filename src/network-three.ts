@@ -192,7 +192,7 @@ export function createTenderNetwork(canvas: HTMLCanvasElement, nodes: Node[], hu
   })
   group.add(new LineSegments(lineGeometry, lineMaterial))
 
-  const logo = new TextureLoader().load('/smartender-logo.svg')
+  const logo = new TextureLoader().load(new URL('smartender-logo.svg', document.baseURI).href)
   const glass = new ShaderMaterial({
     transparent: true,
     depthWrite: false,
