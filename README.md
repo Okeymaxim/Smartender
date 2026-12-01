@@ -2,6 +2,8 @@
 
 [Открыть интерактивное демо V4](https://okeymaxim.github.io/Smartender/?version=v4)
 
+[Контекст проекта и инструкция для продолжения в Codex](PROJECT_CONTEXT.md)
+
 Интерактивное демо поиска тендеров в ЮАР на TypeScript, Vite, Three.js и GSAP. V4 включает карту результатов, переход к Smartbot Workspace и три шага подготовки заявки.
 
 ## Запуск
