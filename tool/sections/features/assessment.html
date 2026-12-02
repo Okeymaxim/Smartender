@@ -1,0 +1,36 @@
+<section class="v4-section bid-assessment" id="assessment" aria-labelledby="assessment-title">
+  <header class="bid-heading">
+    <h2 id="assessment-title" class="arrival-fold arrival-right"><span data-bid="titleStart">Know your</span> <strong class="heading-accent" data-bid="titleAccent">odds</strong> <span data-bid="titleEnd">before you commit</span></h2>
+    <p class="arrival-fold arrival-right" data-bid="subtitle">See how a tender fits your profile, what could hold your bid back and what to improve before investing time in a response.</p>
+    <ul class="bid-capabilities arrival-fold arrival-right">
+      <li data-bid="find">Find relevant tenders</li>
+      <li data-bid="rank">Rank opportunities against your profile</li>
+      <li data-bid="briefings">Review key requirements in a briefing</li>
+      <li data-bid="explain">Understand your matching score</li>
+      <li data-bid="odds">Review the estimated chance of success</li>
+      <li data-bid="improve">See what could strengthen your bid</li>
+    </ul>
+  </header>
+  <div class="bid-board">
+    <div class="bid-board-frame arrival-fold arrival-left">
+      <div class="bid-board-surface">
+        <div class="bid-board-head">
+          <div class="bid-board-brand"><h3 data-bid="matches">Tender matches</h3><span class="bid-demo" data-bid="demo">Demo data</span></div>
+          <label class="bid-profile">
+            <svg class="bid-profile-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.3"/><path d="M5 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1"/></svg>
+            <span class="bid-profile-label" data-bid="profile">Profile</span>
+            <select id="bid-profile">
+              <option value="example" data-bid="example">Sample portfolio</option>
+              <option value="ict" data-bid="ict">IT support</option>
+              <option value="solar" data-bid="solar">Solar installations</option>
+              <option value="security" data-bid="security">Security services</option>
+            </select>
+          </label>
+        </div>
+        <div class="bid-board-status"><span data-bid="opportunities">Opportunities</span><span id="bid-ranking" role="status"></span></div>
+        <div class="bid-results"></div>
+        <div class="bid-detail" id="bid-detail" aria-live="polite" hidden></div>
+      </div>
+    </div>
+  </div>
+</section>

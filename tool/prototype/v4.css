@@ -1,0 +1,55 @@
+.workflow-steps summary b { font-weight: inherit; }
+html:not([data-version="v4"]) :is(.workspace-shortlist, .shortlist) { display: none; }
+
+[data-version="v4"] {
+  --section-paper: #f5efe3;
+  --section-ink: #162e24;
+  --section-green: #08714d;
+  --section-muted: #466153;
+  --section-line: #284d3c2b;
+}
+.shortlist-bridge { position: fixed; z-index: 9; display: block; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.shortlist-bridge[hidden] { display: none; }
+[data-version="v4"] .workflow { overflow-x: clip; }
+
+/* The built-in handoff still owns the map and the incoming workspace. */
+[data-version="v4"] .experience[data-handoff][data-directional-motion] .opening :is(.intro, .masthead, .hero-footer) {
+  opacity: 1;
+  transform: none;
+}
+[data-version="v4"] [data-scroll-exit="left"] {
+  --exit-x: calc(-1 * clamp(130px, 24vw, 415px));
+  --exit-turn: -54deg;
+  --exit-roll: -6deg;
+  transform-origin: left 55%;
+}
+[data-version="v4"] [data-scroll-exit="right"] {
+  --exit-x: clamp(130px, 24vw, 415px);
+  --exit-turn: 54deg;
+  --exit-roll: 6deg;
+  transform-origin: right 55%;
+}
+[data-version="v4"] [data-scroll-exit="up"] {
+  --exit-y: calc(-1 * clamp(86px, 17vh, 210px));
+  --exit-pitch: 46deg;
+  transform-origin: center top;
+}
+[data-version="v4"] [data-scroll-exit-active] {
+  opacity: var(--exit-opacity, 1);
+  transform: perspective(1000px)
+    translate3d(calc(var(--exit-x, 0px) * var(--exit-progress, 0)), calc(var(--exit-y, -14px) * var(--exit-progress, 0)), 0)
+    rotateY(calc(var(--exit-turn, 0deg) * var(--exit-progress, 0)))
+    rotateX(calc(var(--exit-pitch, 0deg) * var(--exit-progress, 0)))
+    rotateZ(calc(var(--exit-roll, 0deg) * var(--exit-progress, 0)))
+    scale(calc(1 - .12 * var(--exit-progress, 0)));
+}
+[data-version="v4"] .experience[data-handoff][data-directional-motion] .opening .results[data-scroll-exit-active] {
+  opacity: min(var(--hero-map, 1), var(--exit-opacity, 1));
+}
+[data-version="v4"] .experience[data-handoff] .workflow-stage[data-scroll-exit-active] {
+  opacity: min(var(--panel-opacity, 1), var(--exit-opacity, 1));
+}
+[data-version="v4"] [data-scroll-exit-active]:focus-within {
+  --exit-progress: 0 !important;
+  --exit-opacity: 1 !important;
+}
