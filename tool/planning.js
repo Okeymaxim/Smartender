@@ -23,7 +23,18 @@
   const dateLabel = day => dateFormat.format(day * dayMs);
   const taskDuration = task => task.end === null ? 1 : task.end - task.start + 1;
 
-  let tasks = [];
+  const initialTasks = [
+    ['materials', 'Сбор материалов', '2026-11-27'],
+    ['hero', 'Идеи к сайту и первый экран', '2026-11-28', '2026-11-30'],
+    ['prototype-2-3', 'Прототип 2-3 секции', '2026-12-01'],
+    ['prototype-rest', 'Прототип. Остальные секции', '2026-12-02', '2026-12-03'],
+    ['figma', 'Шлифование в фигме и дизайн система', '2026-12-04'],
+    ['admin', 'Создание админки', '2026-12-05'],
+    ['layout', 'Верстка', '2026-12-05', '2026-12-06'],
+    ['mobile', 'Адаптация в мобилку', '2026-12-07'],
+    ['handoff', 'Рефакторинг и передача материалов', '2026-12-07'],
+  ].map(([id, title, start, end = start]) => ({ id, title, start: toDay(start), end: toDay(end) }));
+  let tasks = initialTasks;
   let firstDay = weekStart(today) - bufferDays;
   let pendingDay = weekStart(today);
   let pan;
@@ -31,7 +42,7 @@
   let draggedId = null;
   let markedCell = null;
   try {
-    const saved = JSON.parse(localStorage.getItem(storageKey) ?? '[]');
+    const saved = JSON.parse(localStorage.getItem(storageKey) ?? 'null') ?? initialTasks;
     if (!Array.isArray(saved)) throw new Error();
     tasks = saved.filter(task => task && typeof task.id === 'string' && typeof task.title === 'string' &&
       ((task.start === null && task.end === null) ||
