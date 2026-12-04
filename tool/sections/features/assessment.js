@@ -6,12 +6,8 @@
   const profile = document.getElementById('bid-profile');
   const board = section.querySelector('.bid-board');
   const ranking = document.getElementById('bid-ranking');
-  const heading = section.querySelector('.bid-heading');
-  const arrivals = [heading.querySelector('h2'), heading.querySelector('p'), board.querySelector('.bid-board-frame'), heading.querySelector('ul')];
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
-  const wide = matchMedia('(min-width: 821px)');
   const initialOrder = [2, 0, 4, 1, 3];
-  let frame;
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
   const results = section.querySelector('.bid-results');
   const detail = document.getElementById('bid-detail');
@@ -97,8 +93,9 @@
   }
 
   function render() {
-    const source = profile.value === 'example' ? sample
-      : profile.value === 'ict' ? [...shortlistData.ict, sample[1]] : shortlistData[profile.value];
+    const profileKey = profile.querySelector('input:checked').value;
+    const source = profileKey === 'example' ? sample
+      : profileKey === 'ict' ? [...shortlistData.ict, sample[1]] : shortlistData[profileKey];
     const highest = Math.max(...source.map(record => record.score));
     const records = ranked ? [...source].sort((a, b) => b.score - a.score) : initialOrder.map(index => source[index]);
     const number = new Intl.NumberFormat(language, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -171,23 +168,6 @@
     }, ranked ? 8000 : 1000);
   }
 
-  function paintArrival() {
-    frame = undefined;
-    const enabled = motion.matches && wide.matches;
-    section.toggleAttribute('data-sequenced', enabled);
-    if (!enabled) return;
-    const rect = heading.getBoundingClientRect();
-    const progress = Math.max(0, Math.min(1, (innerHeight - rect.top) / (innerHeight * .76)));
-    arrivals.forEach((element, index) => {
-      const local = Math.max(0, Math.min(1, (progress - index * .07) / .72));
-      element.style.setProperty('--arrival-in', local ** 3 * (local * (local * 6 - 15) + 10));
-    });
-  }
-
-  function scheduleArrival() {
-    frame ??= requestAnimationFrame(paintArrival);
-  }
-
   function resetTilt() {
     board.style.removeProperty('--bid-tilt-x');
     board.style.removeProperty('--bid-tilt-y');
@@ -206,10 +186,6 @@
     board.addEventListener(event, () => requestAnimationFrame(queueRanking));
   }
   finePointer.addEventListener('change', resetTilt);
-  wide.addEventListener('change', scheduleArrival);
-  window.addEventListener('scroll', scheduleArrival, { passive: true });
-  window.addEventListener('resize', scheduleArrival);
-  scheduleArrival();
 
   const observer = new IntersectionObserver(([entry]) => {
     board.toggleAttribute('data-visible', entry.isIntersecting);
@@ -221,7 +197,6 @@
       applyRanking(true, false);
       resetTilt();
     }
-    scheduleArrival();
     queueRanking();
   });
   profile.addEventListener('change', () => {

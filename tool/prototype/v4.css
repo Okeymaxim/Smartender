@@ -53,3 +53,26 @@ html:not([data-version="v4"]) :is(.workspace-shortlist, .shortlist) { display: n
   --exit-progress: 0 !important;
   --exit-opacity: 1 !important;
 }
+
+/* V4 surface radius scale. Browsers without corner-shape use the same radii. */
+html[data-version="v4"] {
+  --v4-radius-sm: 8px;
+  --v4-radius-md: 14px;
+  --v4-radius-lg: 22px;
+}
+html[data-version="v4"] :is(.site-language, .site-language button, .fit) {
+  border-radius: var(--v4-radius-sm); corner-shape: squircle;
+}
+html[data-version="v4"] :is(.login, .signup:not(.plan-cta), .send, .demo, .auth-actions a) {
+  border-radius: var(--v4-radius-md); corner-shape: squircle;
+}
+html[data-version="v4"] :is(.composer, .composer-inner, .tender, .hero-navigation) {
+  border-radius: var(--v4-radius-lg); corner-shape: squircle;
+}
+html[data-version="v4"] .composer::before { border-radius: inherit; corner-shape: squircle; }
+
+@media (max-width: 680px) {
+  .v4-section .arrival-left { --arrival-x: -45px; --arrival-turn: -22deg; }
+  .v4-section .arrival-right { --arrival-x: 45px; --arrival-turn: 22deg; }
+  .v4-section .arrival-up { --arrival-y: -42px; --arrival-pitch: 23deg; }
+}

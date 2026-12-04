@@ -1,0 +1,99 @@
+.security-cards {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 0;
+  --server-glow: 12.5% 55%;
+  --consent-glow: 37.5% 55%;
+  --lock-glow: 62.5% 55%;
+  --support-glow: 87.5% 55%;
+}
+.security-cards::before {
+  background:
+    radial-gradient(ellipse 27% 60% at var(--server-glow), #61bc9c70, transparent 88%),
+    radial-gradient(ellipse 27% 60% at var(--consent-glow), #81a2cb70, transparent 88%),
+    radial-gradient(ellipse 27% 60% at var(--lock-glow), #e8ae6269, transparent 88%),
+    radial-gradient(ellipse 27% 60% at var(--support-glow), #dfa5ba69, transparent 88%);
+}
+.security-card { justify-content: flex-start; min-height: clamp(224px, 32svh, 315px); }
+.security-card p { max-width: 50ch; }
+.security-icon { width: min(102.4px, 80%); }
+.security-card {
+  --icon-stroke: #1b7e61;
+  --icon-fill: #dceee3;
+  --icon-signal: #36a67a;
+}
+.security-card[data-security="consent"] {
+  --icon-stroke: #376a98;
+  --icon-fill: #dfebf5;
+  --icon-signal: #5f9dd1;
+}
+.security-card[data-security="lock"] {
+  --icon-stroke: #93620f;
+  --icon-fill: #f9ebc2;
+  --icon-signal: #dca42c;
+}
+.security-card[data-security="support"] {
+  --icon-stroke: #a34c72;
+  --icon-fill: #f5e2eb;
+  --icon-signal: #da79a3;
+}
+.security-shell, .security-shackle, .security-detail {
+  stroke: var(--icon-stroke);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.security-detail, .security-shackle { fill: none; }
+.security-shell { fill: var(--icon-fill); }
+.security-depth { fill: color-mix(in srgb, var(--icon-stroke) 27%, transparent); }
+.security-status { fill: var(--icon-signal); }
+.security-card[data-security="support"] path.security-shell { fill: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .security-cards[data-visible] .security-status { animation: security-signal 2.7s ease-in-out infinite; }
+  .security-cards[data-visible] [data-security="servers"] .security-status:nth-of-type(2n) { animation-delay: -.7s; }
+  .security-cards[data-visible] .security-transfer-out { animation: security-send 2.7s ease-in-out infinite; }
+  .security-cards[data-visible] .security-transfer-back { animation: security-receive 2.7s ease-in-out infinite; }
+  .security-cards[data-visible] .security-shackle { animation: security-lock 2.7s ease-in-out infinite; }
+  .security-cards[data-visible] .security-voice {
+    transform-box: fill-box; transform-origin: center;
+    animation: security-voice 1.35s ease-in-out infinite;
+  }
+  @keyframes security-voice { 40% { transform: scaleY(.5); } 68% { transform: scaleY(1.18); } }
+  @keyframes security-signal { 50% { opacity: .4; fill: var(--icon-stroke); } }
+  @keyframes security-send {
+    0%, 18% { transform: translateX(0); opacity: .4; }
+    55% { transform: translateX(34px); opacity: 1; }
+    60%, 100% { transform: translateX(34px); opacity: 0; }
+  }
+  @keyframes security-receive {
+    0%, 37% { transform: translateX(0); opacity: 0; }
+    45% { opacity: 1; }
+    84%, 100% { transform: translateX(-33px); opacity: 0; }
+  }
+  @keyframes security-lock {
+    0%, 16% { transform: translateY(-5px); }
+    48%, 88% { transform: translateY(0); }
+  }
+}
+@media (max-width: 980px) {
+  .security-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    --server-glow: 24% 23%;
+    --consent-glow: 74% 23%;
+    --lock-glow: 24% 76%;
+    --support-glow: 74% 76%;
+  }
+}
+@media (max-width: 680px) {
+  .security-cards {
+    grid-template-columns: 1fr;
+    --server-glow: 50% 12.5%;
+    --consent-glow: 50% 37.5%;
+    --lock-glow: 50% 62.5%;
+    --support-glow: 50% 87.5%;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  #data-security .security-card:hover { translate: 0 -6px; }
+}

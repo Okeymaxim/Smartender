@@ -8,23 +8,13 @@
   box-sizing: border-box;
   padding-block: calc((var(--site-header-height) - 42px) / 2);
   background: transparent;
+  border: 0;
+  box-shadow: none;
   color: #152c23;
-  transition: padding-block .24s ease, background-color .24s ease, box-shadow .24s ease, backdrop-filter .24s ease, -webkit-backdrop-filter .24s ease;
+  transition: padding-block .24s ease;
 }
 #site-header::after { display: none; }
-#site-header[data-scrolled] {
-  padding-block: 5px;
-  background: #f5efe3f2;
-  box-shadow: inset 0 -1px #24433526;
-}
-@supports ((backdrop-filter: blur(16px)) or (-webkit-backdrop-filter: blur(16px))) {
-  #site-header { -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0); }
-  #site-header[data-scrolled] {
-    background: #f5efe3a6;
-    -webkit-backdrop-filter: blur(16px) saturate(1.18);
-    backdrop-filter: blur(16px) saturate(1.18);
-  }
-}
+#site-header[data-scrolled] { padding-block: 5px; }
 .site-header-spacer { min-height: var(--site-header-height); flex: 0 0 var(--site-header-height); }
 #site-header .brand-group { gap: clamp(6px, 1vw, 14px); }
 #site-header .brand { font-size: clamp(18.7px, 2.2vw, 24.2px); }

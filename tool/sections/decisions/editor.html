@@ -1,0 +1,57 @@
+<section class="v4-section draft-section" id="drafting" aria-labelledby="draft-title">
+  <header class="draft-heading arrival-fold arrival-up">
+    <h2 id="draft-title"><span data-draft="title">Intelligence briefings</span><span><strong class="heading-accent" data-draft="accent">Working drafts</strong> <span data-draft="end">in minutes</span></span></h2>
+  </header>
+  <div class="draft-frame arrival-fold arrival-up">
+  <div class="draft-demo">
+    <div class="draft-layout">
+      <div class="draft-checklist">
+        <h3 data-draft="tender"></h3>
+        <div class="draft-progress-card">
+          <h4 id="draft-requirements-label" class="draft-side-label" data-draft="requirements"></h4>
+          <div class="draft-progress" role="progressbar" aria-labelledby="draft-requirements-label" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+        <div class="draft-checklist-scroll">
+          <div class="draft-steps"></div>
+          <ul class="draft-requirements"></ul>
+        </div>
+        <div class="draft-score">
+          <h4 class="draft-side-label" data-draft="score"></h4>
+          <div class="draft-gauge">
+            <svg viewBox="-12 -14 144 79" aria-hidden="true">
+              <defs><path id="draft-score-label-arc" d="M -5,57 A 65,65 0 0 1 125,57"/></defs>
+              <text class="draft-gauge-label" text-anchor="middle"><textPath href="#draft-score-label-arc" startOffset="50%" data-draft="score"></textPath></text>
+              <path class="draft-gauge-track" d="M 8,57 A 52,52 0 0 1 112,57" pathLength="10"/>
+              <path class="draft-gauge-fill" d="M 8,57 A 52,52 0 0 1 112,57" pathLength="10"/>
+            </svg>
+            <div class="draft-score-value"><strong></strong><span></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="draft-paper">
+        <h3 class="draft-document-title"></h3>
+        <div class="draft-badges"></div>
+        <div class="draft-text" tabindex="0"></div>
+        <p class="draft-addition" hidden></p>
+        <textarea class="draft-input" rows="6" hidden></textarea>
+        <div class="draft-actions">
+          <button type="button" class="draft-approve" data-draft="approve"></button>
+          <button type="button" class="draft-edit" data-draft="edit"></button>
+          <span class="draft-feedback" role="status"></span>
+        </div>
+      </div>
+      <div class="draft-chat">
+        <div class="draft-panel-heading"><img class="draft-avatar" alt=""><h3 data-draft="assistant"></h3></div>
+        <div class="draft-chat-log" role="log"></div>
+        <form class="draft-composer">
+          <input type="text" autocomplete="off">
+          <button type="submit">↑</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  </div>
+  <ul class="draft-tags arrival-fold arrival-up"></ul>
+</section>

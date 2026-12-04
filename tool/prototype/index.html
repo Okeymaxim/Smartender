@@ -15,14 +15,31 @@
   <script defer src="../sections/hero/header.js"></script>
   <script defer src="./preview.js"></script>
   <link rel="stylesheet" href="./preview.css">
-  <link rel="stylesheet" href="./v4.css">
+  <link rel="stylesheet" href="./v4.css?v=shared-arrival">
   <link rel="stylesheet" href="../sections/hero/header.css">
   <script defer src="../sections/decisions/demo-content.js"></script>
-  <link rel="stylesheet" href="../sections/trust/overview.css">
-  <link rel="stylesheet" href="../sections/features/assessment.css">
+  <link rel="stylesheet" href="../sections/trust/overview.css?v=corner-scale">
+  <link rel="stylesheet" href="../sections/features/assessment.css?v=profile-tabs">
+  <link rel="stylesheet" href="../sections/decisions/editor.css?v=corner-scale">
   <script defer src="./site-language.js?v=headings"></script>
   <script defer src="../sections/trust/overview.js"></script>
-  <script defer src="../sections/features/assessment.js"></script>
+  <script defer src="../sections/features/assessment.js?v=profile-tabs"></script>
+  <script defer src="../sections/decisions/editor.js?v=shared-arrival"></script>
+  <link rel="stylesheet" href="./next-sections.css?v=shared-arrival">
+  <link rel="stylesheet" href="../sections/security/faq.css?v=edge-to-edge">
+  <link rel="stylesheet" href="../sections/plans/security.css?v=icon-palette">
+  <script defer src="../sections/plans/security.js?v=restore-grid"></script>
+  <link rel="stylesheet" href="../sections/about/pricing.css?v=pricing-icons">
+  <script defer src="./next-sections.js?v=shared-arrival"></script>
+  <script defer src="../sections/about/pricing.js?v=shared-arrival"></script>
+  <link rel="stylesheet" href="../sections/bid-pricing/expertise.css?v=corner-scale">
+  <script defer src="../sections/bid-pricing/expertise.js?v=shared-arrival"></script>
+  <link rel="stylesheet" href="../sections/drafting/bid-preparation.css?v=corner-scale">
+  <script defer src="../sections/drafting/bid-preparation.js?v=shared-arrival"></script>
+  <link rel="stylesheet" href="../sections/faq/pilot.css?v=form-controls">
+  <script defer src="../sections/faq/pilot.js"></script>
+  <script defer src="./section-arrival.js?v=footer-stop"></script>
+  <link rel="stylesheet" href="../sections/footer/footer.css?v=top-control">
 </head>
 <body>
   <header class="masthead site-header" id="site-header">
@@ -239,16 +256,13 @@
       <div class="bid-board-surface">
         <div class="bid-board-head">
           <div class="bid-board-brand"><h3 data-bid="matches">Tender matches</h3><span class="bid-demo" data-bid="demo">Demo data</span></div>
-          <label class="bid-profile">
-            <svg class="bid-profile-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.3"/><path d="M5 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1"/></svg>
-            <span class="bid-profile-label" data-bid="profile">Profile</span>
-            <select id="bid-profile">
-              <option value="example" data-bid="example">Sample portfolio</option>
-              <option value="ict" data-bid="ict">IT support</option>
-              <option value="solar" data-bid="solar">Solar installations</option>
-              <option value="security" data-bid="security">Security services</option>
-            </select>
-          </label>
+          <div class="bid-profile" id="bid-profile" role="radiogroup" aria-labelledby="bid-profile-label">
+            <span class="bid-profile-label" id="bid-profile-label" data-bid="profile">Profile</span>
+            <label><input type="radio" name="bid-profile" value="example" checked><span data-bid="example">Sample portfolio</span></label>
+            <label><input type="radio" name="bid-profile" value="ict"><span data-bid="ict">IT support</span></label>
+            <label><input type="radio" name="bid-profile" value="solar"><span data-bid="solar">Solar installations</span></label>
+            <label><input type="radio" name="bid-profile" value="security"><span data-bid="security">Security services</span></label>
+          </div>
         </div>
         <div class="bid-board-status"><span data-bid="opportunities">Opportunities</span><span id="bid-ranking" role="status"></span></div>
         <div class="bid-results"></div>
@@ -257,5 +271,390 @@
     </div>
   </div>
 </section>
+<section class="v4-section draft-section" id="drafting" aria-labelledby="draft-title">
+  <header class="draft-heading arrival-fold arrival-up">
+    <h2 id="draft-title"><span data-draft="title">Intelligence briefings</span><span><strong class="heading-accent" data-draft="accent">Working drafts</strong> <span data-draft="end">in minutes</span></span></h2>
+  </header>
+  <div class="draft-frame arrival-fold arrival-up">
+  <div class="draft-demo">
+    <div class="draft-layout">
+      <div class="draft-checklist">
+        <h3 data-draft="tender"></h3>
+        <div class="draft-progress-card">
+          <h4 id="draft-requirements-label" class="draft-side-label" data-draft="requirements"></h4>
+          <div class="draft-progress" role="progressbar" aria-labelledby="draft-requirements-label" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+        <div class="draft-checklist-scroll">
+          <div class="draft-steps"></div>
+          <ul class="draft-requirements"></ul>
+        </div>
+        <div class="draft-score">
+          <h4 class="draft-side-label" data-draft="score"></h4>
+          <div class="draft-gauge">
+            <svg viewBox="-12 -14 144 79" aria-hidden="true">
+              <defs><path id="draft-score-label-arc" d="M -5,57 A 65,65 0 0 1 125,57"/></defs>
+              <text class="draft-gauge-label" text-anchor="middle"><textPath href="#draft-score-label-arc" startOffset="50%" data-draft="score"></textPath></text>
+              <path class="draft-gauge-track" d="M 8,57 A 52,52 0 0 1 112,57" pathLength="10"/>
+              <path class="draft-gauge-fill" d="M 8,57 A 52,52 0 0 1 112,57" pathLength="10"/>
+            </svg>
+            <div class="draft-score-value"><strong></strong><span></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="draft-paper">
+        <h3 class="draft-document-title"></h3>
+        <div class="draft-badges"></div>
+        <div class="draft-text" tabindex="0"></div>
+        <p class="draft-addition" hidden></p>
+        <textarea class="draft-input" rows="6" hidden></textarea>
+        <div class="draft-actions">
+          <button type="button" class="draft-approve" data-draft="approve"></button>
+          <button type="button" class="draft-edit" data-draft="edit"></button>
+          <span class="draft-feedback" role="status"></span>
+        </div>
+      </div>
+      <div class="draft-chat">
+        <div class="draft-panel-heading"><img class="draft-avatar" alt=""><h3 data-draft="assistant"></h3></div>
+        <div class="draft-chat-log" role="log"></div>
+        <form class="draft-composer">
+          <input type="text" autocomplete="off">
+          <button type="submit">↑</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  </div>
+  <ul class="draft-tags arrival-fold arrival-up"></ul>
+</section>
+<section class="v4-section next-section" id="bid-preparation">
+<header class="next-heading arrival-fold arrival-up"><h2><span data-copy="en">Check your response and</span><span data-copy="ru">Проверьте заявку и</span> <strong class="heading-accent"><span data-copy="en">price your bid</span><span data-copy="ru">выберите цену</span></strong></h2><p><span data-copy="en">Spot missing documents and compare pricing scenarios before you submit.</span><span data-copy="ru">Найдите недостающие документы и сравните сценарии цены перед подачей.</span></p></header>
+<div class="next-pair">
+ <div class="bid-check-frame arrival-fold arrival-left">
+ <article class="next-glass bid-prep-card" data-tilt>
+  <header class="bid-check-heading">
+   <h3><span data-copy="en">Pre-submission check</span><span data-copy="ru">Проверка перед подачей</span></h3>
+   <strong id="check-count"><span data-copy="en">12 of 15 met</span><span data-copy="ru">12 из 15 выполнены</span></strong>
+  </header>
+  <div class="bid-check-summary bid-glass-control">
+   <p><span data-copy="en">Internal audit panel · closes 28 Nov</span><span data-copy="ru">Внутренний аудит · до 28 ноября</span></p>
+  <div class="bid-check-progress" role="progressbar" aria-labelledby="check-count" aria-valuemin="0" aria-valuenow="12" aria-valuemax="15"><span></span></div>
+  </div>
+  <ul class="next-checks">
+   <li data-state="ok"><span class="bid-check-icon" aria-hidden="true"></span><div><h4><span data-copy="en">Tax compliance status PIN</span><span data-copy="ru">PIN налогового статуса</span></h4><p><span data-copy="en">Valid · verified against your Vault</span><span data-copy="ru">Действует · сверено с Vault</span></p></div></li>
+   <li data-state="ok"><span class="bid-check-icon" aria-hidden="true"></span><div><h4><span data-copy="en">CSD registration</span><span data-copy="ru">Регистрация CSD</span></h4><p><span data-copy="en">Current · supplier number on file</span><span data-copy="ru">Действует · номер поставщика сохранён</span></p></div></li>
+   <li data-state="warn"><span class="bid-check-icon" aria-hidden="true"></span><div><h4><span data-copy="en">B-BBEE certificate</span><span data-copy="ru">Сертификат B-BBEE</span></h4><p><span data-copy="en">Expires 25 Nov — three days before the closing date</span><span data-copy="ru">Истекает 25 ноября, за три дня до закрытия</span></p></div></li>
+   <li data-state="error"><span class="bid-check-icon" aria-hidden="true"></span><div><h4><span data-copy="en">COIDA letter of good standing</span><span data-copy="ru">Справка COIDA</span></h4><p><span data-copy="en">Not found in your Vault — upload before submitting</span><span data-copy="ru">В Vault отсутствует · загрузите до подачи</span></p></div></li>
+   <li data-state="warn"><span class="bid-check-icon" aria-hidden="true"></span><div><h4><span data-copy="en">Engagement lead qualification</span><span data-copy="ru">Квалификация руководителя</span></h4><p><span data-copy="en">Tender asks for a CIA-certified lead — none shown in your Vault</span><span data-copy="ru">Требуется руководитель с сертификатом CIA · в Vault его нет</span></p></div></li>
+  </ul>
+  <p class="bid-prep-note" id="bid-check-note"><span data-copy="en">You review, sign and submit every bid.</span><span data-copy="ru">Вы проверяете, подписываете и подаёте каждую заявку.</span></p>
+ </article>
+ </div>
+ <div class="bid-calc-frame arrival-fold arrival-right">
+ <article class="next-glass bid-prep-card bid-calculator" data-tilt><h3><span data-copy="en">Bid calculator</span><span data-copy="ru">Калькулятор ставки</span></h3>
+ <p class="bid-calc-intro"><span data-copy="en">Price, profit and chance of success — side by side</span><span data-copy="ru">Цена, прибыль и шанс на успех в одном месте</span></p>
+ <div class="next-bid-stats" aria-live="polite"><div class="bid-calc-gauge">
+  <svg viewBox="0 0 220 122" aria-hidden="true">
+   <defs>
+    <linearGradient id="bid-charge-gradient"><stop stop-color="#e4bb7e"/><stop offset=".52" stop-color="#ffb521"/><stop offset=".91" stop-color="#148554"/></linearGradient>
+    <path id="bid-gauge-arc" d="M14 108a96 96 0 0 1 192 0" pathLength="100"/>
+    <mask id="bid-gauge-speed-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="220" height="122">
+     <use href="#bid-gauge-arc" class="bid-gauge-mask-fill"/>
+    </mask>
+   </defs>
+   <use href="#bid-gauge-arc" class="bid-gauge-track"/>
+   <use href="#bid-gauge-arc" class="bid-gauge-fill"/>
+   <g class="bid-gauge-speedlines" mask="url(#bid-gauge-speed-mask)">
+    <path d="M9 108a101 101 0 0 1 202 0" pathLength="100"/>
+    <path d="M12 108a98 98 0 0 1 196 0" pathLength="100"/>
+    <path d="M16 108a94 94 0 0 1 188 0" pathLength="100"/>
+    <path d="M19 108a91 91 0 0 1 182 0" pathLength="100"/>
+   </g>
+  </svg>
+  <div><strong data-calc="chance">74%</strong><span class="bid-gauge-caption"><span data-copy="en">Chance of success</span><span data-copy="ru">Шанс на успех</span></span></div>
+ </div><div><span data-copy="en">Your price</span><span data-copy="ru">Ваша цена</span><strong data-calc="price">R1,240,000</strong></div><div><span data-copy="en">Estimated margin and profit</span><span data-copy="ru">Расчётная маржа и прибыль</span><div class="bid-profit-line"><strong data-calc="margin">19%</strong><span><span data-calc="profit">R235,600</span> <span data-copy="en">profit</span><span data-copy="ru">прибыли</span></span></div></div></div>
+ <div class="bid-glass-control bid-slider"><label class="bid-visually-hidden" for="next-bid-range"><span data-copy="en">Bid price</span><span data-copy="ru">Цена заявки</span></label><input id="next-bid-range" type="range" min="1100000" max="1400000" step="1000" value="1240000">
+ <div class="bid-range-labels"><span data-copy="en">Lower price, higher chance</span><span data-copy="ru">Ниже цена, выше шанс</span><span data-copy="en">Higher price, higher margin</span><span data-copy="ru">Выше цена, выше маржа</span></div>
+ </div>
+ <div class="bid-calc-table"><table><thead><tr><th><span data-copy="en">Scenario</span><span data-copy="ru">Сценарий</span></th><th><span data-copy="en">Price</span><span data-copy="ru">Цена</span></th><th><span data-copy="en">Margin</span><span data-copy="ru">Маржа</span></th><th><span data-copy="en">Chance</span><span data-copy="ru">Шанс</span></th></tr></thead><tbody><tr><th scope="row"><button data-bid-option="0" type="button" aria-pressed="false"><span data-copy="en">Sharp</span><span data-copy="ru">Конкурентный</span></button></th><td>R1,180,000</td><td>15%</td><td>81%</td></tr><tr><th scope="row"><button data-bid-option="1" type="button" aria-pressed="true"><span data-copy="en">Balanced</span><span data-copy="ru">Сбалансированный</span></button></th><td>R1,240,000</td><td>19%</td><td>74%</td></tr><tr><th scope="row"><button data-bid-option="2" type="button" aria-pressed="false"><span data-copy="en">Premium</span><span data-copy="ru">Премиальный</span></button></th><td>R1,320,000</td><td>24%</td><td>62%</td></tr></tbody></table></div>
+ <p class="bid-prep-note"><span data-copy="en">Illustrative figures. Drag the slider or pick a scenario — you set the price.</span><span data-copy="ru">Демонстрационные значения. Передвиньте ползунок или выберите сценарий — цену определяете вы.</span></p></article>
+ </div>
+</div>
+</section>
+<section class="v4-section next-section" id="expertise" aria-labelledby="expertise-title">
+  <div class="next-expertise">
+    <div class="expertise-copy">
+      <header class="next-heading arrival-fold arrival-left">
+        <h2 id="expertise-title"><strong class="heading-accent"><span data-copy="en">Human expertise</span><span data-copy="ru">Экспертиза людей</span></strong> <span data-copy="en">first, technology second</span><span data-copy="ru">на первом месте, технологии — на втором</span></h2>
+      </header>
+      <p class="expertise-intro arrival-fold arrival-left"><span data-copy="en">Smartender was created by senior executives with extensive first-hand experience in public and private sector procurement, while the Smartender technology team brings international expertise in the design and deployment of large-scale procurement platforms.</span><span data-copy="ru">Smartender создали руководители с большим практическим опытом закупок в государственном и частном секторах. Технологическая команда привнесла международный опыт проектирования и запуска крупных закупочных платформ.</span></p>
+      <blockquote class="arrival-fold arrival-left">
+        <p><span data-copy="en">“Smartender is the outcome of a long search for ways to reduce the burden of the conventional tendering process. We combined the frontier technology with the depth of our own expertise in the field to produce a tool, which allows you to dramatically cut your workload while retaining original style and integrity. No AI slop, no chaotic responses. Only structured, well-crafted output and intelligent pricing decisions.”</span><span data-copy="ru">«Smartender появился после долгих поисков способа упростить традиционный тендерный процесс. Мы объединили передовые технологии и глубокую практическую экспертизу, чтобы заметно сократить объём работы и сохранить авторский стиль и целостность заявки. Без шаблонных текстов ИИ и хаотичных ответов. Только структурированные, тщательно подготовленные документы и взвешенные решения по цене».</span></p>
+        <cite>Theodore Josias CA(SA) · <span data-copy="en">Co-Founder</span><span data-copy="ru">Сооснователь</span></cite>
+      </blockquote>
+    </div>
+    <div class="expertise-board arrival-fold arrival-right">
+      <div class="bid-board-frame">
+        <div class="bid-board-surface">
+          <div class="next-table expertise-table" tabindex="0" aria-labelledby="expertise-caption">
+            <table role="table">
+              <caption id="expertise-caption"><span data-copy="en">How Smartender compares</span><span data-copy="ru">Сравнение Smartender</span></caption>
+              <colgroup><col><col><col><col><col></colgroup>
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader"><span data-copy="en">Capability</span><span data-copy="ru">Возможность</span></th><th scope="col" role="columnheader"><span data-copy="en">Online tender databases</span><span data-copy="ru">Онлайн-базы тендеров</span></th><th scope="col" role="columnheader"><span data-copy="en">AI-based platforms</span><span data-copy="ru">ИИ-платформы</span></th><th scope="col" role="columnheader"><span data-copy="en">Agentic AI tools</span><span data-copy="ru">ИИ-агенты</span></th><th scope="col" role="columnheader"><span data-copy="en">Smartender</span><span data-copy="ru">Smartender</span></th></tr></thead>
+              <tbody role="rowgroup">
+        <tr role="row"><th scope="row" role="rowheader"><span data-copy="en">Live SA tender databases</span><span data-copy="ru">Актуальные базы тендеров ЮАР</span></th><td role="cell" data-available="1"><span aria-hidden="true">✓</span><span class="expertise-sr"><span data-copy="en">Available</span><span data-copy="ru">Доступно</span></span></td><td role="cell" data-available="1"><span aria-hidden="true">✓</span><span class="expertise-sr"><span data-copy="en">Available</span><span data-copy="ru">Доступно</span></span></td><td role="cell" data-available="1"><span aria-hidden="true">✓</span><span class="expertise-sr"><span data-copy="en">Available</span><span data-copy="ru">Доступно</span></span></td><td role="cell" data-available="1"><span aria-hidden="true">✓</span><span class="expertise-sr"><span data-copy="en">Available</span><span data-copy="ru">Доступно</span></span></td></tr>
+        <tr role="row"><th scope="row" role="rowheader"><span data-copy="en">South African tender compliance checks</span><span data-copy="ru">Проверка требований тендеров ЮАР</span></th><td role="cell" data-available="0"><span aria-hidden="true">×</span><span class="expertise-sr"><span data-copy="en">Unavailable</span><span data-copy="ru">Недоступно</span></span></td><td role="cell" data-available="1"><span aria-hidden="true">✓</span><span class="expertise-sr"><span data-copy="en">Available</span><span data-copy="ru">Доступно</span></span></td><td role="cell" data-available="1"><span aria-hidden="true">✓</span><span class="expertise-sr"><span data-copy="en">Available</span><span data-copy="ru">Доступно</span></span></td><td role="cell" data-available="1"><span aria-hidden="true">✓</span><span class="expertise-sr"><span data-copy="en">Available</span><span data-copy="ru">Доступно</span></span></td></tr>
+        <tr role="row"><th scope="row" role="rowheader"><span data-copy="en">Manual approval and human-layer adjustments</span><span data-copy="ru">Ручное утверждение и правки</span></th><td role="cell" data-available="0"><span aria-hidden="true">×</span><span class="expertise-sr"><span data-copy="en">Unavailable</span><span data-copy="ru">Недоступно</span></span></td><td role="cell" data-available="1"><span aria-hidden="true">✓</span><span class="expertise-sr"><span data-copy="en">Available</span><span data-copy="ru">Доступно</span></span></td><td role="cell" data-available="0"><span aria-hidden="true">×</span><span class="expertise-sr"><span data-copy="en">Unavailable</span><span data-copy="ru">Недоступно</span></span></td><td role="cell" data-available="1"><span aria-hidden="true">✓</span><span class="expertise-sr"><span data-copy="en">Available</span><span data-copy="ru">Доступно</span></span></td></tr>
+        <tr role="row"><th scope="row" role="rowheader"><span data-copy="en">Match ranking and ordering</span><span data-copy="ru">Ранжирование по соответствию</span></th><td role="cell" data-available="0"><span aria-hidden="true">×</span><span class="expertise-sr"><span data-copy="en">Unavailable</span><span data-copy="ru">Недоступно</span></span></td><td role="cell" data-available="0"><span aria-hidden="true">×</span><span class="expertise-sr"><span data-copy="en">Unavailable</span><span data-copy="ru">Недоступно</span></span></td><td role="cell" data-available="1"><span aria-hidden="true">✓</span><span class="expertise-sr"><span data-copy="en">Available</span><span data-copy="ru">Доступно</span></span></td><td role="cell" data-available="1"><span aria-hidden="true">✓</span><span class="expertise-sr"><span data-copy="en">Available</span><span data-copy="ru">Доступно</span></span></td></tr>
+        <tr role="row"><th scope="row" role="rowheader"><span data-copy="en">Chatbot AI assistant</span><span data-copy="ru">ИИ-ассистент в чате</span></th><td role="cell" data-available="0"><span aria-hidden="true">×</span><span class="expertise-sr"><span data-copy="en">Unavailable</span><span data-copy="ru">Недоступно</span></span></td><td role="cell" data-available="0"><span aria-hidden="true">×</span><span class="expertise-sr"><span data-copy="en">Unavailable</span><span data-copy="ru">Недоступно</span></span></td><td role="cell" data-available="1"><span aria-hidden="true">✓</span><span class="expertise-sr"><span data-copy="en">Available</span><span data-copy="ru">Доступно</span></span></td><td role="cell" data-available="1"><span aria-hidden="true">✓</span><span class="expertise-sr"><span data-copy="en">Available</span><span data-copy="ru">Доступно</span></span></td></tr>
+        <tr role="row"><th scope="row" role="rowheader"><span data-copy="en">Machine learning based on user data</span><span data-copy="ru">Машинное обучение на данных пользователя</span></th><td role="cell" data-available="0"><span aria-hidden="true">×</span><span class="expertise-sr"><span data-copy="en">Unavailable</span><span data-copy="ru">Недоступно</span></span></td><td role="cell" data-available="0"><span aria-hidden="true">×</span><span class="expertise-sr"><span data-copy="en">Unavailable</span><span data-copy="ru">Недоступно</span></span></td><td role="cell" data-available="1"><span aria-hidden="true">✓</span><span class="expertise-sr"><span data-copy="en">Available</span><span data-copy="ru">Доступно</span></span></td><td role="cell" data-available="1"><span aria-hidden="true">✓</span><span class="expertise-sr"><span data-copy="en">Available</span><span data-copy="ru">Доступно</span></span></td></tr>
+        <tr role="row"><th scope="row" role="rowheader"><span data-copy="en">Probability of success calculator</span><span data-copy="ru">Калькулятор вероятности успеха</span></th><td role="cell" data-available="0"><span aria-hidden="true">×</span><span class="expertise-sr"><span data-copy="en">Unavailable</span><span data-copy="ru">Недоступно</span></span></td><td role="cell" data-available="0"><span aria-hidden="true">×</span><span class="expertise-sr"><span data-copy="en">Unavailable</span><span data-copy="ru">Недоступно</span></span></td><td role="cell" data-available="0"><span aria-hidden="true">×</span><span class="expertise-sr"><span data-copy="en">Unavailable</span><span data-copy="ru">Недоступно</span></span></td><td role="cell" data-available="1"><span aria-hidden="true">✓</span><span class="expertise-sr"><span data-copy="en">Available</span><span data-copy="ru">Доступно</span></span></td></tr>
+        <tr role="row"><th scope="row" role="rowheader"><span data-copy="en">Draft in your own style</span><span data-copy="ru">Черновики в вашем стиле</span></th><td role="cell" data-available="0"><span aria-hidden="true">×</span><span class="expertise-sr"><span data-copy="en">Unavailable</span><span data-copy="ru">Недоступно</span></span></td><td role="cell" data-available="0"><span aria-hidden="true">×</span><span class="expertise-sr"><span data-copy="en">Unavailable</span><span data-copy="ru">Недоступно</span></span></td><td role="cell" data-available="0"><span aria-hidden="true">×</span><span class="expertise-sr"><span data-copy="en">Unavailable</span><span data-copy="ru">Недоступно</span></span></td><td role="cell" data-available="1"><span aria-hidden="true">✓</span><span class="expertise-sr"><span data-copy="en">Available</span><span data-copy="ru">Доступно</span></span></td></tr>
+        <tr role="row"><th scope="row" role="rowheader"><span data-copy="en">Voice AI assistant</span><span data-copy="ru">Голосовой ИИ-ассистент</span></th><td role="cell" data-available="0"><span aria-hidden="true">×</span><span class="expertise-sr"><span data-copy="en">Unavailable</span><span data-copy="ru">Недоступно</span></span></td><td role="cell" data-available="0"><span aria-hidden="true">×</span><span class="expertise-sr"><span data-copy="en">Unavailable</span><span data-copy="ru">Недоступно</span></span></td><td role="cell" data-available="0"><span aria-hidden="true">×</span><span class="expertise-sr"><span data-copy="en">Unavailable</span><span data-copy="ru">Недоступно</span></span></td><td role="cell" data-available="1"><span aria-hidden="true">✓</span><span class="expertise-sr"><span data-copy="en">Available</span><span data-copy="ru">Доступно</span></span></td></tr>
+        <tr role="row"><th scope="row" role="rowheader"><span data-copy="en">Video avatar AI assistant</span><span data-copy="ru">ИИ-ассистент с видеоаватаром</span></th><td role="cell" data-available="0"><span aria-hidden="true">×</span><span class="expertise-sr"><span data-copy="en">Unavailable</span><span data-copy="ru">Недоступно</span></span></td><td role="cell" data-available="0"><span aria-hidden="true">×</span><span class="expertise-sr"><span data-copy="en">Unavailable</span><span data-copy="ru">Недоступно</span></span></td><td role="cell" data-available="0"><span aria-hidden="true">×</span><span class="expertise-sr"><span data-copy="en">Unavailable</span><span data-copy="ru">Недоступно</span></span></td><td role="cell" data-available="1"><span aria-hidden="true">✓</span><span class="expertise-sr"><span data-copy="en">Available</span><span data-copy="ru">Доступно</span></span></td></tr>
+        <tr role="row"><th scope="row" role="rowheader"><span data-copy="en">Comprehensive price guidance and bidding strategy</span><span data-copy="ru">Рекомендации по цене и стратегии подачи</span></th><td role="cell" data-available="0"><span aria-hidden="true">×</span><span class="expertise-sr"><span data-copy="en">Unavailable</span><span data-copy="ru">Недоступно</span></span></td><td role="cell" data-available="0"><span aria-hidden="true">×</span><span class="expertise-sr"><span data-copy="en">Unavailable</span><span data-copy="ru">Недоступно</span></span></td><td role="cell" data-available="0"><span aria-hidden="true">×</span><span class="expertise-sr"><span data-copy="en">Unavailable</span><span data-copy="ru">Недоступно</span></span></td><td role="cell" data-available="1"><span aria-hidden="true">✓</span><span class="expertise-sr"><span data-copy="en">Available</span><span data-copy="ru">Доступно</span></span></td></tr>
+        <tr role="row"><th scope="row" role="rowheader"><span data-copy="en">Independent integrity verification and authentication tokens</span><span data-copy="ru">Независимая проверка целостности и токены подлинности</span></th><td role="cell" data-available="0"><span aria-hidden="true">×</span><span class="expertise-sr"><span data-copy="en">Unavailable</span><span data-copy="ru">Недоступно</span></span></td><td role="cell" data-available="0"><span aria-hidden="true">×</span><span class="expertise-sr"><span data-copy="en">Unavailable</span><span data-copy="ru">Недоступно</span></span></td><td role="cell" data-available="0"><span aria-hidden="true">×</span><span class="expertise-sr"><span data-copy="en">Unavailable</span><span data-copy="ru">Недоступно</span></span></td><td role="cell" data-available="1"><span aria-hidden="true">✓</span><span class="expertise-sr"><span data-copy="en">Available</span><span data-copy="ru">Доступно</span></span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="v4-section next-section" id="pricing" aria-labelledby="pricing-title">
+<header class="next-heading arrival-fold arrival-up">
+<h2 id="pricing-title"><span data-copy="en">Choose a plan for</span><span data-copy="ru">Выберите тариф для</span> <strong class="heading-accent"><span data-copy="en">the way you bid</span><span data-copy="ru">ваших тендеров</span></strong></h2>
+<p><span data-copy="en">Start for free to explore nationwide tender data. Upgrade to use Smartender’s intelligence tools or choose a once-off plan for a specific project.</span><span data-copy="ru">Начните бесплатно, чтобы изучить тендеры по всей ЮАР. Подключите расширенные возможности Smartender или выберите разовый тариф для конкретного проекта.</span></p>
+<a class="plan-offer" href="mailto:support@smartender.co.za"><span data-copy="en">Contact us for details on limited-time discounts.</span><span data-copy="ru">Напишите нам, чтобы узнать о временных скидках.</span></a>
+</header>
+<div class="next-plans">
+  <div class="plan-column arrival-fold arrival-right">
+    <article class="next-glass plan-card" data-tilt data-plan="Free">
+      <h3>Free</h3>
+      <div class="plan-rate"><strong class="plan-price">R0</strong></div>
+      <p class="plan-headline"><span data-copy="en">Explore the market</span><span data-copy="ru">Изучение рынка</span></p>
+      <ul>
+        <li><span data-copy="en">Browse the live tender database</span><span data-copy="ru">Просмотр актуальной базы тендеров</span></li>
+        <li><span data-copy="en">Use the limited chatbot assistant functions</span><span data-copy="ru">Ограниченный доступ к чат-ассистенту</span></li>
+        <li><span data-copy="en">Get preliminary matching scores</span><span data-copy="ru">Предварительная оценка соответствия</span></li>
+        <li><span data-copy="en">Ask Smartender for high-level briefings</span><span data-copy="ru">Краткие сводки по запросу</span></li>
+      </ul>
+      <p class="plan-limit"><span data-copy="en">Tender responses not included</span><span data-copy="ru">Подготовка заявок не входит</span></p>
+    </article>
+    <a class="signup plan-cta" href="#request-access"><span data-copy="en">Get started</span><span data-copy="ru">Начать</span></a>
+  </div>
+  <div class="plan-column arrival-fold arrival-right">
+    <article class="next-glass plan-card" data-tilt data-plan="Starter">
+      <h3>Starter</h3>
+      <div class="plan-rate"><strong class="plan-price">R450</strong><span class="plan-period"><span data-copy="en">once-off</span><span data-copy="ru">разово</span></span></div>
+      <p class="plan-headline"><span data-copy="en">Once-off bids</span><span data-copy="ru">Разовые заявки</span></p>
+      <ul>
+        <li><span data-copy="en">Everything included in the Basic plan</span><span data-copy="ru">Все возможности Basic</span></li>
+        <li><span data-copy="en">Limited to one single response</span><span data-copy="ru">Только одна заявка</span></li>
+        <li><span data-copy="en">Designed for ad-hoc bids</span><span data-copy="ru">Для нерегулярного участия</span></li>
+        <li><span data-copy="en">Ideal for occasional and beginner responders</span><span data-copy="ru">Подходит для первых и редких заявок</span></li>
+      </ul>
+    </article>
+    <a class="signup plan-cta" href="#request-access"><span data-copy="en">Purchase</span><span data-copy="ru">Купить</span></a>
+  </div>
+  <div class="plan-column arrival-fold arrival-right">
+    <article class="next-glass plan-card" data-tilt data-plan="Basic">
+      <h3>Basic</h3>
+      <div class="plan-rate"><strong class="plan-price">R850</strong><span class="plan-period"><span data-copy="en">per month</span><span data-copy="ru">в месяц</span></span></div>
+      <p class="plan-headline"><span data-copy="en">5 responses per month</span><span data-copy="ru">5 заявок в месяц</span></p>
+      <ul>
+        <li class="plan-includes"><strong><span data-copy="en">Everything included in Free, plus:</span><span data-copy="ru">Всё из Free, а также:</span></strong></li>
+        <li><span data-copy="en">Full response generation suite</span><span data-copy="ru">Полный набор инструментов подготовки заявок</span></li>
+        <li><span data-copy="en">Individual style and formatting</span><span data-copy="ru">Индивидуальный стиль и форматирование</span></li>
+        <li><span data-copy="en">Probability of success calculator</span><span data-copy="ru">Калькулятор шансов на успех</span></li>
+        <li><span data-copy="en">Pricing strategy tool with Smartender assistance</span><span data-copy="ru">Стратегия цены с помощью Smartender</span></li>
+      </ul>
+    </article>
+    <a class="signup plan-cta" href="#request-access"><span data-copy="en">Subscribe</span><span data-copy="ru">Подписаться</span></a>
+  </div>
+  <div class="plan-column arrival-fold arrival-right">
+    <article class="next-glass plan-card" data-tilt data-plan="Premium">
+      <span class="plan-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 11.5 6 8l3 2 4.5-5M10 5h3.5v3.5"/></svg><span data-copy="en">For regular bidders</span><span data-copy="ru">Для регулярного участия</span></span>
+      <h3>Premium</h3>
+      <div class="plan-rate"><strong class="plan-price">R2,750</strong><span class="plan-period"><span data-copy="en">per month</span><span data-copy="ru">в месяц</span></span></div>
+      <p class="plan-headline"><span data-copy="en">20 responses per month</span><span data-copy="ru">20 заявок в месяц</span></p>
+      <ul>
+        <li class="plan-includes"><strong><span data-copy="en">Everything included in Basic, plus:</span><span data-copy="ru">Всё из Basic, а также:</span></strong></li>
+        <li><span data-copy="en">Personalised email alerts, briefings and strategy</span><span data-copy="ru">Персональные уведомления по почте, сводки и стратегия</span></li>
+        <li><span data-copy="en">Advanced machine learning capacity</span><span data-copy="ru">Расширенные возможности машинного обучения</span></li>
+        <li><span data-copy="en">Advanced probability of success calculator</span><span data-copy="ru">Расширенный калькулятор шансов на успех</span></li>
+        <li><span data-copy="en">Submission progress reporting and real-time outcome tracking</span><span data-copy="ru">Отчёты о ходе подачи и отслеживание результатов в реальном времени</span></li>
+      </ul>
+    </article>
+    <a class="signup plan-cta" href="#request-access"><span data-copy="en">Subscribe</span><span data-copy="ru">Подписаться</span></a>
+  </div>
+  <div class="plan-column arrival-fold arrival-right">
+    <article class="next-glass plan-card" data-tilt data-plan="Consortium">
+      <h3>Consortium</h3>
+      <div class="plan-rate"><strong class="plan-price">R3,750</strong><span class="plan-period"><span data-copy="en">per response</span><span data-copy="ru">за заявку</span></span></div>
+      <p class="plan-headline"><span data-copy="en">Ad-hoc joint responses with partners</span><span data-copy="ru">Разовые совместные заявки с партнёрами</span></p>
+      <ul>
+        <li class="plan-includes"><strong><span data-copy="en">Full Premium plan functionality, plus:</span><span data-copy="ru">Всё из Premium, а также:</span></strong></li>
+        <li><span data-copy="en">Multi-user account</span><span data-copy="ru">Многопользовательский аккаунт</span></li>
+        <li><span data-copy="en">Shared work streams</span><span data-copy="ru">Общие рабочие процессы</span></li>
+        <li><span data-copy="en">Project management tools</span><span data-copy="ru">Инструменты управления проектами</span></li>
+        <li><span data-copy="en">Specifically for consortium-style bidding</span><span data-copy="ru">Для участия в тендерах в составе консорциума</span></li>
+      </ul>
+    </article>
+    <a class="signup plan-cta" href="#request-access"><span data-copy="en">Purchase</span><span data-copy="ru">Купить</span></a>
+  </div>
+</div>
+</section>
+<section class="v4-section next-section" id="data-security" aria-labelledby="security-title">
+<header class="next-heading arrival-fold arrival-up"><h2 id="security-title"><span data-copy="en">Your information</span><span data-copy="ru">Ваши данные</span> <strong class="heading-accent"><span data-copy="en">stays yours</span><span data-copy="ru">остаются вашими</span></strong></h2></header>
+<div class="overview-cards security-cards">
+  <article class="overview-card security-card arrival-fold arrival-left" data-tilt data-security="servers">
+    <div class="overview-icon security-icon" aria-hidden="true">
+      <svg viewBox="0 0 120 104">
+        <path class="security-depth" d="M31 29h66v22H31zm0 28h66v22H31z"/>
+        <rect class="security-shell" x="24" y="23" width="69" height="23" rx="5"/>
+        <rect class="security-shell" x="24" y="51" width="69" height="23" rx="5"/>
+        <path class="security-detail" d="M56 35h24M56 63h24"/>
+        <circle class="security-status" cx="36" cy="35" r="3.5"/>
+        <circle class="security-status" cx="45" cy="35" r="3.5"/>
+        <circle class="security-status" cx="36" cy="63" r="3.5"/>
+        <circle class="security-status" cx="45" cy="63" r="3.5"/>
+      </svg>
+    </div>
+    <h3><span data-copy="en">Local servers</span><span data-copy="ru">Локальные серверы</span></h3>
+    <p><span data-copy="en">Smartender hosts company data in South Africa and applies safeguards under POPIA.</span><span data-copy="ru">Smartender хранит данные компании в ЮАР и применяет меры защиты в соответствии с POPIA.</span></p>
+  </article>
+  <article class="overview-card security-card arrival-fold arrival-right" data-tilt data-security="consent">
+    <div class="overview-icon security-icon" aria-hidden="true">
+      <svg viewBox="0 0 120 104">
+        <rect class="security-depth" x="31" y="27" width="67" height="58" rx="9"/>
+        <rect class="security-shell" x="23" y="19" width="67" height="58" rx="8"/>
+        <path class="security-detail" d="M35 30h28M36 42h40m0 0-7-7m7 7-7 7M73 61H33m0 0 7-7m-7 7 7 7"/>
+        <circle class="security-status security-transfer-out" cx="40" cy="42" r="4"/>
+        <circle class="security-status security-transfer-back" cx="68" cy="61" r="4"/>
+      </svg>
+    </div>
+    <h3><span data-copy="en">Consent for data exchange</span><span data-copy="ru">Согласие на передачу</span></h3>
+    <p><span data-copy="en">AI features may process requests and responses through model providers outside South Africa. Smartender asks for consent at sign-up.</span><span data-copy="ru">ИИ-функции могут обрабатывать запросы и ответы через провайдеров за пределами ЮАР. Smartender запрашивает согласие при регистрации.</span></p>
+  </article>
+  <article class="overview-card security-card arrival-fold arrival-left" data-tilt data-security="lock">
+    <div class="overview-icon security-icon" aria-hidden="true">
+      <svg viewBox="0 0 120 104">
+        <path class="security-depth" d="M33 51h63v34H33z"/>
+        <path class="security-shackle" d="M42 47V33a17 17 0 0 1 34 0v14"/>
+        <rect class="security-shell" x="28" y="43" width="62" height="37" rx="9"/>
+        <path class="security-detail" d="M59 57v12"/>
+        <circle class="security-status security-lock-light" cx="59" cy="57" r="4"/>
+      </svg>
+    </div>
+    <h3><span data-copy="en">Two-factor authentication</span><span data-copy="ru">Двухфакторная аутентификация</span></h3>
+    <p><span data-copy="en">Protect your account with a password and a verification code sent to your phone or email.</span><span data-copy="ru">Аккаунт защищён паролем и кодом подтверждения, который приходит на телефон или почту.</span></p>
+  </article>
+  <article class="overview-card security-card arrival-fold arrival-right" data-tilt data-security="support">
+    <div class="overview-icon security-icon" aria-hidden="true">
+      <svg viewBox="0 0 120 104">
+        <path class="security-depth" d="M28 39a33 33 0 0 1 66 0v27a10 10 0 0 1-10 10H39a11 11 0 0 1-11-11z"/>
+        <path class="security-shell" d="M25 54V42a33 33 0 0 1 66 0v12"/>
+        <rect class="security-shell" x="20" y="47" width="16" height="24" rx="5"/>
+        <rect class="security-shell" x="80" y="47" width="16" height="24" rx="5"/>
+        <path class="security-detail" d="M88 69v4q0 10-11 10H65"/>
+        <path class="security-detail security-voice" d="M50 55v8m8-12v16m8-12v8"/>
+        <circle class="security-status security-support-light" cx="65" cy="83" r="4"/>
+      </svg>
+    </div>
+    <h3><span data-copy="en">Live human support</span><span data-copy="ru">Поддержка специалистов</span></h3>
+    <p><span data-copy="en">The technology team monitors and improves the service and provides human support.</span><span data-copy="ru">Техническая команда следит за работой сервиса, улучшает его и отвечает на обращения.</span></p>
+  </article>
+</div>
+</section>
+<section class="v4-section next-section" id="faq" aria-labelledby="faq-title">
+  <header class="next-heading faq-heading arrival-fold arrival-left"><h2 id="faq-title"><span data-copy="en">Frequently asked</span><span data-copy="ru">Часто задаваемые</span> <strong class="heading-accent"><span data-copy="en">questions</span><span data-copy="ru">вопросы</span></strong></h2></header>
+  <div class="faq-board arrival-fold arrival-right">
+   <div class="bid-board-frame">
+    <div class="bid-board-surface faq-surface">
+    <details>
+      <summary><span class="faq-question"><span data-copy="en">Is Smartender an AI tender writer?</span><span data-copy="ru">Smartender — это ИИ для написания заявок?</span></span><span class="faq-toggle" aria-hidden="true"></span></summary>
+      <div class="faq-answer"><p><span data-copy="en">It is a tender response workspace. AI helps prepare drafts and make decisions. You approve every output.</span><span data-copy="ru">Это рабочее пространство для тендерных заявок. ИИ помогает готовить черновики и принимать решения. Каждый результат утверждаете вы.</span></p></div>
+    </details>
+    <details>
+      <summary><span class="faq-question"><span data-copy="en">How does drafting work?</span><span data-copy="ru">Как создаётся черновик?</span></span><span class="faq-toggle" aria-hidden="true"></span></summary>
+      <div class="faq-answer"><p><span data-copy="en">Smartender reads the tender pack and combines its requirements with your company profile, certificates, team and past projects. It adapts to your writing style and formats.</span><span data-copy="ru">Smartender изучает тендерные документы и соотносит требования с профилем компании, сертификатами, командой и проектами. Черновик учитывает ваш стиль и форматы.</span></p></div>
+    </details>
+    <details>
+      <summary><span class="faq-question"><span data-copy="en">Will my proposals sound generic?</span><span data-copy="ru">Будут ли предложения шаблонными?</span></span><span class="faq-toggle" aria-hidden="true"></span></summary>
+      <div class="faq-answer"><p><span data-copy="en">Drafts use your material and style. You can ask Smartbot to refine them or edit the text yourself.</span><span data-copy="ru">Черновики опираются на ваши материалы и стиль. Можно попросить Smartbot доработать текст или внести правки вручную.</span></p></div>
+    </details>
+    <details>
+      <summary><span class="faq-question"><span data-copy="en">Can I edit my draft?</span><span data-copy="ru">Можно ли редактировать черновик?</span></span><span class="faq-toggle" aria-hidden="true"></span></summary>
+      <div class="faq-answer"><p><span data-copy="en">Yes. Edit any section yourself or ask Smartbot to rewrite, shorten or reorganise it.</span><span data-copy="ru">Да. Любой раздел можно отредактировать вручную или попросить Smartbot переписать, сократить либо перестроить текст.</span></p></div>
+    </details>
+    <details>
+      <summary><span class="faq-question"><span data-copy="en">How is the chance of success estimated?</span><span data-copy="ru">Как оценивается шанс на успех?</span></span><span class="faq-toggle" aria-hidden="true"></span></summary>
+      <div class="faq-answer"><p><span data-copy="en">Smartender compares the tender’s criteria with your profile, team and track record. The estimate can change as you prepare the response and address gaps.</span><span data-copy="ru">Smartender сопоставляет критерии тендера с вашим профилем, командой и опытом. Оценка может меняться по мере подготовки ответа и устранения пробелов.</span></p></div>
+    </details>
+    <details>
+      <summary><span class="faq-question"><span data-copy="en">Can I use it for my first government tender?</span><span data-copy="ru">Подойдёт ли сервис для первого государственного тендера?</span></span><span class="faq-toggle" aria-hidden="true"></span></summary>
+      <div class="faq-answer"><p><span data-copy="en">Smartbot explains South African public procurement, the documents you need and what the particular tender asks for. Checklists guide your preparation.</span><span data-copy="ru">Smartbot объясняет, как устроены госзакупки в ЮАР, какие документы нужны и чего требует конкретный тендер. Чек-листы помогают подготовить заявку.</span></p></div>
+    </details>
+    <details>
+      <summary><span class="faq-question"><span data-copy="en">What does my account include?</span><span data-copy="ru">Что входит в аккаунт?</span></span><span class="faq-toggle" aria-hidden="true"></span></summary>
+      <div class="faq-answer"><p><span data-copy="en">Tools depend on your plan and can include the tender feed, Company Vault, matching, Smartbot, drafts, checklists, price calculators and response packs. Premium adds alerts and analytics. Consortium adds a shared workspace.</span><span data-copy="ru">Состав зависит от тарифа. Доступны лента, Vault, подбор, Smartbot, черновики, чек-листы, калькуляторы и пакеты заявок. Premium добавляет оповещения и аналитику, Consortium — совместную работу.</span></p></div>
+    </details>
+    <details>
+      <summary><span class="faq-question"><span data-copy="en">How do plans work?</span><span data-copy="ru">Как работают тарифы?</span></span><span class="faq-toggle" aria-hidden="true"></span></summary>
+      <div class="faq-answer"><p><span data-copy="en">Basic and Premium include monthly response limits. Free is for browsing, Starter covers one response, and Consortium covers one joint response.</span><span data-copy="ru">У Basic и Premium месячные лимиты заявок. Free подходит для просмотра, Starter — для одной заявки, Consortium — для одной совместной заявки.</span></p></div>
+    </details>
+    <details>
+      <summary><span class="faq-question"><span data-copy="en">How is my company information handled?</span><span data-copy="ru">Как обрабатываются данные компании?</span></span><span class="faq-toggle" aria-hidden="true"></span></summary>
+      <div class="faq-answer"><p><span data-copy="en">Data is hosted in South Africa. AI features may involve providers abroad with your consent, and sign-in uses two-factor authentication.</span><span data-copy="ru">Данные хранятся в ЮАР. С вашего согласия ИИ-функции могут обращаться к внешним провайдерам. Для входа используется двухфакторная аутентификация.</span></p></div>
+    </details>
+    <details>
+      <summary><span class="faq-question"><span data-copy="en">Does Smartender submit the bid for me?</span><span data-copy="ru">Smartender подаёт заявку за меня?</span></span><span class="faq-toggle" aria-hidden="true"></span></summary>
+      <div class="faq-answer"><p><span data-copy="en">Smartender prepares the response pack and explains how to send it. You approve, sign and submit the final documents.</span><span data-copy="ru">Smartender собирает пакет и объясняет, как его отправить. Вы утверждаете, подписываете и подаёте итоговые документы.</span></p></div>
+    </details>
+    </div>
+   </div>
+  </div>
+</section>
+<section class="v4-section next-section" id="request-access">
+<div class="next-pair next-pilot">
+ <div class="arrival-fold arrival-left"><div class="next-pilot-mark" aria-hidden="true"><img class="next-pilot-logo" alt="" hidden><canvas hidden></canvas></div><header class="next-heading"><h2><span data-copy="en">Put Smartender to work on</span><span data-copy="ru">Попробуйте Smartender в</span> <strong class="heading-accent"><span data-copy="en">your next opportunity</span><span data-copy="ru">следующем тендере</span></strong></h2></header>
+ <p><span data-copy="en">Request an invitation to the free pilot. Tell us about your business so the support team can get back to you.</span><span data-copy="ru">Запросите приглашение в бесплатный пилот. Расскажите о компании, чтобы команда поддержки могла с вами связаться.</span></p>
+ <a class="pilot-email" href="mailto:support@smartender.co.za">
+   <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+   <span>support@smartender.co.za</span>
+ </a></div>
+ <form class="next-glass next-form arrival-fold arrival-right" id="next-pilot-form"><label><span data-copy="en">Full name</span><span data-copy="ru">Имя и фамилия</span><input name="name" type="text" autocomplete="name" required></label><label><span data-copy="en">Work email</span><span data-copy="ru">Рабочая почта</span><input name="email" type="email" autocomplete="email" required></label><label><span data-copy="en">Company</span><span data-copy="ru">Компания</span><input name="company" type="text" autocomplete="organization" required></label><label><span data-copy="en">Phone (optional)</span><span data-copy="ru">Телефон (необязательно)</span><input name="phone" type="tel" autocomplete="tel" ></label><label><span data-copy="en">Sector</span><span data-copy="ru">Отрасль</span><select name="sector" required><option value="" data-ru="Выберите…">Choose…</option><option value="Audit &amp; accounting" data-ru="Аудит и учёт">Audit &amp; accounting</option><option value="Legal" data-ru="Юридические услуги">Legal</option><option value="ICT &amp; IT services" data-ru="ИТ-услуги">ICT &amp; IT services</option><option value="Business process outsourcing" data-ru="Аутсорсинг">Business process outsourcing</option><option value="Marketing &amp; advertising" data-ru="Маркетинг и реклама">Marketing &amp; advertising</option><option value="Engineering" data-ru="Инженерия">Engineering</option><option value="Architecture" data-ru="Архитектура">Architecture</option><option value="Research &amp; analysis" data-ru="Исследования и аналитика">Research &amp; analysis</option><option value="Other" data-ru="Другое">Other</option></select></label><label><span data-copy="en">How often do you bid?</span><span data-copy="ru">Как часто вы участвуете?</span><select name="frequency" required><option value="" data-ru="Выберите…">Choose…</option><option value="First tender" data-ru="Первый тендер">First tender</option><option value="A few times a year" data-ru="Несколько раз в год">A few times a year</option><option value="Monthly" data-ru="Ежемесячно">Monthly</option><option value="Weekly or more" data-ru="Еженедельно или чаще">Weekly or more</option></select></label>
+ <label class="next-consent"><input type="checkbox" required><span data-copy="en">I agree that Smartender may contact me about the pilot in line with POPIA.</span><span data-copy="ru">Согласен, что Smartender может связаться со мной по поводу пилота в соответствии с POPIA.</span></label>
+ <p><span data-copy="en">The form opens a draft email to Smartender support for you to review and send. To access, correct or delete details you send, contact support.</span><span data-copy="ru">Форма откроет черновик письма в поддержку Smartender. Проверьте и отправьте его вручную. Для доступа к переданным данным, их исправления или удаления напишите в поддержку.</span></p>
+ <button class="signup pilot-submit" type="submit"><span data-copy="en">Prepare pilot request</span><span data-copy="ru">Подготовить заявку на пилот</span></button></form></div>
+</section>
+<footer class="v4-section next-section prototype-footer" id="prototype-footer">
+  <a class="prototype-footer-top" href="#top">
+      <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 20V4m-6 6 6-6 6 6"/></svg>
+      <span class="prototype-footer-top-label"><span data-copy="en">Back to start</span><span data-copy="ru">Вернуться наверх</span></span>
+    </a>
+  <div class="prototype-footer-main">
+    <div class="prototype-footer-about arrival-fold arrival-left">
+      <a class="prototype-footer-brand" href="#top">
+        <span class="prototype-footer-mark" aria-hidden="true"></span>
+        <span>Smartender</span>
+      </a>
+      <p><span data-copy="en">Smartender prepares drafts. You review, sign and submit every bid.</span><span data-copy="ru">Smartender готовит черновики. Вы проверяете, подписываете и подаёте каждую заявку.</span></p>
+    </div>
+    <nav class="prototype-footer-nav arrival-fold arrival-right" aria-label="Smartender">
+      <a href="#smartbot"><span data-copy="en">Features</span><span data-copy="ru">Возможности</span></a>
+      <a href="#pricing"><span data-copy="en">Pricing</span><span data-copy="ru">Тарифы</span></a>
+      <a href="#faq"><span data-copy="en">FAQ</span><span data-copy="ru">Вопросы</span></a>
+      <a href="https://app.smartender.co.za/"><span data-copy="en">Log in</span><span data-copy="ru">Войти</span></a>
+      <a href="mailto:support@smartender.co.za">support@smartender.co.za</a>
+    </nav>
+  </div>
+  <div class="prototype-footer-end arrival-fold arrival-up">
+    <small><span data-copy="en">© 2026 Smartender. All rights reserved.</span><span data-copy="ru">© 2026 Smartender. Все права защищены.</span></small>
+  </div>
+</footer>
 </body>
 </html>

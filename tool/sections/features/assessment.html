@@ -16,16 +16,13 @@
       <div class="bid-board-surface">
         <div class="bid-board-head">
           <div class="bid-board-brand"><h3 data-bid="matches">Tender matches</h3><span class="bid-demo" data-bid="demo">Demo data</span></div>
-          <label class="bid-profile">
-            <svg class="bid-profile-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.3"/><path d="M5 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1"/></svg>
-            <span class="bid-profile-label" data-bid="profile">Profile</span>
-            <select id="bid-profile">
-              <option value="example" data-bid="example">Sample portfolio</option>
-              <option value="ict" data-bid="ict">IT support</option>
-              <option value="solar" data-bid="solar">Solar installations</option>
-              <option value="security" data-bid="security">Security services</option>
-            </select>
-          </label>
+          <div class="bid-profile" id="bid-profile" role="radiogroup" aria-labelledby="bid-profile-label">
+            <span class="bid-profile-label" id="bid-profile-label" data-bid="profile">Profile</span>
+            <label><input type="radio" name="bid-profile" value="example" checked><span data-bid="example">Sample portfolio</span></label>
+            <label><input type="radio" name="bid-profile" value="ict"><span data-bid="ict">IT support</span></label>
+            <label><input type="radio" name="bid-profile" value="solar"><span data-bid="solar">Solar installations</span></label>
+            <label><input type="radio" name="bid-profile" value="security"><span data-bid="security">Security services</span></label>
+          </div>
         </div>
         <div class="bid-board-status"><span data-bid="opportunities">Opportunities</span><span id="bid-ranking" role="status"></span></div>
         <div class="bid-results"></div>

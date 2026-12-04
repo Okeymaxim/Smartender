@@ -1,0 +1,242 @@
+#bid-preparation > .next-pair { gap: var(--v4-card-gap, clamp(20px, 3.25vw, 56px)); }
+.next-glass.bid-prep-card > h3, .bid-prep-card .bid-check-heading h3 {
+  font-size: var(--v4-card-title-size, clamp(1.35rem, 2.12vw, 1.89rem));
+  line-height: 1.12; letter-spacing: -.024em;
+}
+.bid-prep-card { display: flex; flex-direction: column; min-width: 0; }
+.bid-check-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 5px 12px; }
+.bid-check-heading h3, .bid-check-heading p, .bid-calc-intro { margin: 0; }
+.bid-check-heading > div { text-align: end; font-size: .83rem; margin-inline-start: auto; }
+.bid-check-heading strong { color: #08674b; font-variant-numeric: tabular-nums; }
+.bid-check-progress { height: 7px; border-radius: 99px; background: #dcdace; margin: 15px 0 5px; }
+.bid-check-progress span {
+  display: block; width: var(--bid-check-fill, 80%); height: 100%; border-radius: inherit;
+  background: linear-gradient(90deg,#087452,#3cac77); box-shadow: 0 0 11px #2696678a;
+  transition: width .58s ease;
+}
+.bid-prep-card .next-checks li {
+  display: grid; grid-template-columns: 1.65rem minmax(0, 1fr); align-items: center;
+  gap: 10px; background: transparent; transition: background-color .42s ease;
+}
+.next-checks h4 { margin: 0; font-size: .94rem; }
+.bid-check-icon {
+  display: grid; place-items: center; width: 1.65rem; height: 1.65rem; border-radius: 50%;
+  background: #dcefe4; color: #087452; font-weight: 800;
+}
+.bid-check-icon::after { content: '✓' / ''; }
+.bid-prep-card .next-checks [data-state=warn] { background: #f5ecd6; }
+.bid-prep-card .next-checks [data-state=error] { background: #f6e1dc; }
+
+[data-state=warn] > .bid-check-icon { background: #f3dfb1; color: #795009; }
+[data-state=warn] > .bid-check-icon::after { content: '!' / ''; }
+[data-state=error] > .bid-check-icon { background: #efcbc7; color: #a32d2d; }
+[data-state=error] > .bid-check-icon::after { content: '×' / ''; }
+.bid-prep-note {
+  margin: auto 0 0; padding: 9px 12px; border-radius: var(--v4-radius-sm); corner-shape: squircle; background: #eaeae4;
+  color: #434c47; font-size: .78rem;
+}
+.bid-calc-intro, .bid-range-labels { font-size: .84rem; color: var(--section-muted); }
+.bid-prep-card .next-bid-stats {
+  display: grid; align-items: center; grid-template-columns: minmax(0,1fr) minmax(0,.9fr);
+  margin: 12px 0; column-gap: clamp(10px, 2vw, 28px); row-gap: 8px;
+}
+.bid-calc-gauge { grid-row: span 2; position: relative; text-align: center; }
+.bid-calc-gauge svg { display: block; width: 100%; overflow: visible; }
+.bid-calc-gauge :is(use, path) { fill: none; stroke-width: 15; stroke-linecap: round; }
+.bid-gauge-track { stroke: #e7e6da; }
+.bid-gauge-fill {
+  stroke: url(#bid-charge-gradient); stroke-dasharray: var(--bid-chance,74) 100;
+  transition: stroke-dasharray .42s ease;
+}
+.bid-calc-gauge > div { position: absolute; inset: auto 0 8%; font-size: clamp(.65rem, 1vw, .88rem); }
+.bid-prep-card .bid-calc-gauge strong { color: #172d25; font-size: clamp(1.5rem, 3.6vw, 3.65rem); line-height: 1; }
+.bid-prep-card .next-bid-stats > :not(.bid-calc-gauge) { font-size: .8rem; }
+.bid-range-labels { display: flex; justify-content: space-between; gap: 5px 12px; margin-bottom: 8px; }
+.bid-calc-table { overflow-x: auto; margin-bottom: 12px; }
+.bid-calc-table td { white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) {
+  .bid-check-progress span, .bid-prep-card .next-checks li, .bid-gauge-fill { transition: none; }
+}
+
+.next-glass.bid-prep-card {
+  --bid-card-padding: clamp(14px, 2vw, 28px);
+  padding: var(--bid-card-padding) var(--bid-card-padding) 0;
+  overflow: hidden;
+}
+.bid-check-heading { margin-bottom: clamp(16px, 1.55vw, 24px); }
+.bid-check-heading strong { margin-inline-start: auto; text-align: end; font-size: .83rem; }
+.bid-glass-control {
+  padding: 12px 14px; border: 1px solid #fff;
+  border-radius: var(--v4-radius-md); corner-shape: squircle; background: linear-gradient(145deg,#ffffffc2,#f2f5e690);
+  box-shadow: inset 0 1px 1px #fff, 0 6px 18px #344b2711;
+  backdrop-filter: blur(12px);
+}
+.bid-check-summary {
+  padding: 14px 16px;
+  background: #fffc;
+  border-color: #fff;
+  box-shadow: 0 0 0 1px #536b5930, 0 6px 16px #30483218;
+}
+.bid-check-summary + .next-checks { margin-top: clamp(18px, 1.85vw, 28px); gap: 7px; }
+.bid-check-summary p { margin: 0; font-size: .85rem; color: #344f43; }
+.bid-check-summary .bid-check-progress { margin: 8px 0 0; }
+@property --bid-status-fill {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+.bid-prep-card .next-checks [data-state=ok] { color: #102e22; background: #bfe3ce; }
+.bid-prep-card .next-checks [data-state=warn] {
+  --bid-status-fill: #f4d99a;
+  color: #34240b; background: linear-gradient(to right, var(--bid-status-fill), transparent);
+}
+.bid-prep-card .next-checks [data-state=error] {
+  --bid-status-fill: #f1c4be;
+  color: #441d1b; background: linear-gradient(to right, var(--bid-status-fill), transparent);
+}
+.bid-prep-card .next-checks li p { opacity: .77; }
+.bid-prep-card .next-checks [data-state=ok] .bid-check-icon { background: #087452; color: #fff; }
+.bid-prep-card .next-checks [data-state=warn] .bid-check-icon {
+  --bid-status-fill: #81530c; background: var(--bid-status-fill); color: #fff;
+}
+.bid-prep-card .next-checks [data-state=error] .bid-check-icon {
+  --bid-status-fill: #a23530; background: var(--bid-status-fill); color: #fff;
+}
+.bid-check-frame[data-running] [data-checking] {
+  --checking-fill: #a4e5b8;
+  animation: bid-checking 1.3s ease-in-out infinite;
+}
+.bid-check-frame[data-running] [data-checking] .bid-check-icon {
+  --checking-fill: #076a41;
+  animation: bid-checking 1.3s ease-in-out infinite;
+}
+@keyframes bid-checking {
+  35%, 65% { --bid-status-fill: var(--checking-fill); }
+}
+.bid-prep-card .bid-prep-note {
+  margin-inline: calc(-1 * var(--bid-card-padding));
+  border-radius: 0; padding: 14px var(--bid-card-padding); min-height: 50px;
+  background: #e6e7e1;
+}
+.bid-profit-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 9px; }
+.bid-profit-line > span { white-space: nowrap; }
+.bid-slider { margin-bottom: 10px; }
+.bid-slider .bid-range-labels { margin-bottom: 0; }
+.bid-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.bid-calc-table table { border-collapse: separate; border-spacing: 0; }
+.bid-calc-table thead th { color: #455750; font-size: .74rem; text-transform: uppercase; letter-spacing: .04em; }
+.bid-calc-table tbody tr:has([aria-pressed=true]) { background: transparent; }
+.bid-calc-table tbody :is(th, td) { border: 0; }
+.bid-calc-table tbody tr:has([aria-pressed=true]) > * { background: #d4ebdf; color: #10563e; font-weight: 700; }
+.bid-calc-table tbody tr:has([aria-pressed=true]) th { border-radius: var(--v4-radius-sm) 0 0 var(--v4-radius-sm); corner-shape: squircle; }
+.bid-calc-table tbody tr:has([aria-pressed=true]) td:last-child { border-radius: 0 var(--v4-radius-sm) var(--v4-radius-sm) 0; corner-shape: squircle; }
+.bid-calc-table [data-bid-option] { width: 100%; border: 0; border-radius: 0; padding: 3px 0; font: inherit; cursor: pointer; }
+.bid-calc-table [data-bid-option]:hover { text-decoration: underline; }
+
+.next-glass.bid-calculator {
+  background: #222726;
+  border-color: #414946;
+  color: #f1f5ef;
+  box-shadow: 0 15px 38px #141c1b42;
+}
+.bid-calculator .bid-calc-intro,
+.bid-calculator .bid-range-labels { color: #bdc9c2; }
+.bid-calculator .bid-calc-table thead th { color: #92a099; font-weight: 550; }
+.bid-calculator .next-bid-stats strong { color: #94dfb6; }
+.bid-calculator .next-bid-stats :is([data-calc=price], [data-calc=chance]) { color: #f6f8f2; }
+.bid-calculator .bid-gauge-track { stroke: #414c47; }
+.bid-calculator .bid-slider {
+  background: linear-gradient(145deg, #b7e2d326, #ffffff08 68%); border-color: #d5ebdf45;
+  box-shadow: inset 0 1px #ffffff33, 0 6px 22px #0003;
+}
+#next-bid-range {
+  appearance: none; display: block; height: 6px; border-radius: 99px; margin: 12px 0;
+  background: linear-gradient(to right, #79cba2 var(--bid-range-fill, 46.67%), #4a5751 var(--bid-range-fill, 46.67%));
+}
+#next-bid-range::-webkit-slider-thumb {
+  appearance: none; width: 22px; height: 22px; border: 3px solid #27332d;
+  border-radius: 50%; background: #f6faf5; box-shadow: 0 0 0 1px #a6d7b9; cursor: grab;
+}
+#next-bid-range::-moz-range-thumb {
+  width: 16px; height: 16px; border: 3px solid #27332d;
+  border-radius: 50%; background: #f6faf5; box-shadow: 0 0 0 1px #a6d7b9; cursor: grab;
+}
+.bid-calculator .bid-calc-table tbody tr:has([aria-pressed=true]) > * {
+  background: #314b40; color: #d7f4e2;
+}
+#bid-check-note {
+  background: linear-gradient(to right, #bddff2, transparent);
+  color: #173c50;
+}
+.bid-calculator .bid-prep-note { background: #303735; color: #d3ddd6; }
+
+.bid-check-frame { display: grid; position: relative; isolation: isolate; min-width: 0; }
+.bid-check-frame::before {
+  content: ""; position: absolute; z-index: -1; inset: -13px; border-radius: var(--v4-radius-lg); corner-shape: squircle; pointer-events: none;
+  background: conic-gradient(from var(--bid-light-angle, 0deg), #59b48b99, #70bea01c 23%, #eda64cb3 44%, #d89030a3 58%, #ffffff00 76%, #59b48b99);
+  filter: blur(24px); opacity: .29;
+}
+.bid-check-frame[data-running]::before { animation: bid-light 13s linear infinite; }
+.bid-check-summary .bid-check-progress {
+  height: 6px; background: #d3ddd4;
+}
+.bid-check-summary .bid-check-progress span {
+  background: #18805c; box-shadow: none;
+}
+.next-glass.bid-calculator > h3 { margin-bottom: 6px; }
+.bid-calculator .bid-calc-intro { margin: 0; }
+.bid-calculator .bid-calc-table :is(thead th, tbody th, tbody td) {
+  border-bottom: 1px solid #ffffff2e;
+}
+.bid-calculator .bid-calc-table thead th { border-bottom-color: #ffffff46; }
+.bid-calculator .bid-calc-table tbody tr:has([aria-pressed=true]) > * { border-bottom-color: #a7d9bc4a; }
+
+.bid-gauge-mask-fill {
+  stroke: white;
+  stroke-dasharray: var(--bid-chance, 74) 100;
+  transition: stroke-dasharray .42s ease;
+}
+.bid-calc-gauge .bid-gauge-speedlines { visibility: hidden; pointer-events: none; }
+.bid-gauge-caption { color: #b5c0b9; font-size: .88em; }
+.bid-calculator[data-previewing] .bid-gauge-fill,
+.bid-calculator[data-previewing] .bid-gauge-mask-fill { transition: none; }
+.bid-calculator[data-dragging] #next-bid-range::-webkit-slider-thumb {
+  cursor: grabbing; background: #fff;
+  box-shadow: 0 0 0 2px #baffd8, 0 0 18px 5px #89ffc49c;
+}
+.bid-calculator[data-dragging] #next-bid-range::-moz-range-thumb {
+  cursor: grabbing; background: #fff;
+  box-shadow: 0 0 0 2px #baffd8, 0 0 18px 5px #89ffc49c;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bid-calculator:is([data-dragging], [data-previewing]) #next-bid-range {
+    background:
+      linear-gradient(to right, transparent var(--bid-range-fill, 46.67%), #4a5751 var(--bid-range-fill, 46.67%)),
+      linear-gradient(110deg, #72c99d 0 25%, #c8ffe4 50%, #72c99d 75%) 0 center / 130px 100%;
+    animation: bid-slider-shimmer 1.05s linear infinite;
+  }
+  .bid-calculator:is([data-dragging], [data-previewing]) .bid-gauge-speedlines { visibility: visible; }
+  .bid-calculator:is([data-dragging], [data-previewing]) .bid-gauge-speedlines path { animation-play-state: running; }
+  .bid-calc-gauge .bid-gauge-speedlines path {
+    stroke: #f4fff4; stroke-width: 1;
+    stroke-dasharray: 1.8 6 .7 4.5;
+    opacity: .62;
+    animation: bid-gauge-flow .62s linear infinite paused;
+  }
+  .bid-gauge-speedlines path:nth-child(2) { stroke-dasharray: .7 3.7 1.3 7.3; opacity: .45; animation-delay: -.26s; }
+  .bid-gauge-speedlines path:nth-child(3) { stroke-dasharray: 1.1 7 1.9 3; opacity: .72; animation-duration: .49s; animation-delay: -.13s; }
+  .bid-gauge-speedlines path:nth-child(4) { stroke-dasharray: .6 5 2.4 5; opacity: .48; animation-duration: .8s; animation-delay: -.57s; }
+  @keyframes bid-slider-shimmer {
+    to { background-position: 0 center, 130px center; }
+  }
+  @keyframes bid-gauge-flow {
+    to { stroke-dashoffset: 13; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bid-gauge-mask-fill { transition: none; }
+}
+
+.bid-calc-frame { display: grid; min-width: 0; }
+.bid-calculator .bid-calc-table tbody tr:last-child > :is(th, td) { border-bottom: 0; }

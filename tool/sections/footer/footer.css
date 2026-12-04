@@ -1,0 +1,72 @@
+#prototype-footer {
+  background: #151c19;
+  color: #e6f0e9;
+  padding-block: clamp(30px, 5vw, 66px) clamp(20px, 3vw, 38px);
+  overflow-x: clip;
+}
+#prototype-footer::before { content: none; }
+.prototype-footer-main {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: var(--v4-body-gap) var(--v4-body-column-gap);
+}
+.prototype-footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(1.25rem, 2vw, 1.7rem);
+  font-weight: 790;
+  letter-spacing: -.035em;
+  color: #fff;
+}
+.prototype-footer-mark {
+  display: block;
+  width: 33px;
+  height: 33px;
+  background: currentColor;
+  mask: url("../hero/smartender-logo.svg") center / contain no-repeat;
+}
+.prototype-footer-about p { max-width: 40ch; margin: 8px 0 0; color: #bdccc3; font-size: .875rem; line-height: 1.5; }
+.prototype-footer-nav { display: flex; justify-content: flex-end; flex-wrap: wrap; align-items: center; gap: 8px 19px; min-height: 33px; }
+.prototype-footer-nav a { color: #d0ded5; font-size: .9rem; overflow-wrap: anywhere; }
+.prototype-footer-nav a:hover { text-decoration: underline; text-underline-offset: .24em; color: #fff; }
+.prototype-footer-end {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 20px;
+  flex-wrap: wrap;
+  padding-top: 19px;
+  margin-top: var(--v4-body-gap);
+  border-top: 1px solid #e4f7e62b;
+}
+.prototype-footer-end small { color: #bdccc3; }
+#prototype-footer .prototype-footer-top {
+  position: absolute;
+  inset: 0 auto auto 50%;
+  z-index: 2;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #c3e5d48f;
+  background: #08714d;
+  color: #fff;
+  box-shadow: 0 6px 18px #122c2347;
+}
+#prototype-footer .prototype-footer-top:is(:hover, :focus-visible) { background: #096043; }
+.prototype-footer-top-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (prefers-reduced-motion: no-preference) {
+  .prototype-footer-top svg { animation: footer-arrow-nudge 3.6s ease-in-out infinite; }
+  @keyframes footer-arrow-nudge {
+    0%, 64%, 100% { translate: 0 0; }
+    77% { translate: 0 -4px; }
+  }
+}
+@media (max-width: 740px) {
+  .prototype-footer-main { grid-template-columns: 1fr; }
+  .prototype-footer-nav { justify-content: flex-start; min-height: 0; }
+}
